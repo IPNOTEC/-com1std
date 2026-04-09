@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#f5f5f5">
+<title>IPNOTEC HOTSPOT · STD MODE</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════
+   IPNOTEC HOTSPOT · STD MODE · FULL SPA
+   10 Screens · All Functions Working
+   © IPNOTEC CORP · Bengaluru · 2026
+═══════════════════════════════════════════════════════ */
+:root {
+  --bg: #f2f1ef;
+  --surface: #ffffff;
+  --surface2: #f8f7f5;
+  --border: #e0dedd;
+  --border2: #c8c6c3;
+  --text: #1a1918;
+  --text2: #4a4845;
+  --text3: #8a8784;
+  --accent: #1a1918;
+  --green: #1a6b3a;
+  --green-bg: #edf5f0;
+  --green-border: #b8ddc9;
+  --orange: #c45000;
+  --orange-bg: #fdf2ea;
+  --orange-border: #f0c49a;
+  --red: #b83232;
+  --red-bg: #fdf0f0;
+  --red-border: #f0b8b8;
+  --blue: #1a4a8a;
+  --sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+  --r: 8px;
+  --r2: 12px;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { width: 100%; height: 100%; background: #dddbd8; overflow: hidden; font-family: var(--sans); color: var(--text); display: flex; align-items: center; justify-content: center; }
+
+/* ── SHELL ── */
+.shell { position: relative; width: 100vw; height: 100vh; max-width: 430px; max-height: 932px; background: var(--bg); display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 0 0 1px rgba(0,0,0,.12), 0 24px 80px rgba(0,0,0,.25); }
+
+/* ── STATUS BAR ── */
+.sbar { height: 48px; flex-shrink: 0; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 16px; }
+.sb-brand { font-family: var(--mono); font-size: .7rem; font-weight: 500; letter-spacing: .14em; color: var(--text); }
+.sb-r { display: flex; align-items: center; gap: 8px; }
+.sb-live-row { display: none; align-items: center; gap: 5px; }
+.sb-live-row.vis { display: flex; }
+.sb-live-dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; animation: blink 1.5s infinite; }
+.sb-live-lbl { font-family: var(--mono); font-size: .55rem; letter-spacing: .12em; color: var(--green); }
+.sb-step { font-family: var(--mono); font-size: .5rem; letter-spacing: .1em; color: var(--text3); }
+.sb-dt { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
+.sb-day { font-family: var(--mono); font-size: .45rem; color: var(--text3); }
+.sb-time { font-family: var(--mono); font-size: .6rem; color: var(--text2); }
+.sb-back { background: transparent; border: 1px solid var(--border2); color: var(--text2); font-family: var(--mono); font-size: .5rem; letter-spacing: .06em; cursor: pointer; padding: 4px 8px; min-height: 26px; display: none; border-radius: 4px; }
+.sb-back:hover { border-color: var(--text); color: var(--text); }
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:.2;} }
+
+/* ── PROGRESS BAR ── */
+.progress-bar { flex-shrink: 0; display: none; height: 3px; gap: 2px; background: var(--bg); padding: 0 16px; border-bottom: 1px solid var(--border); }
+.prog-seg { flex: 1; height: 100%; background: var(--border); border-radius: 2px; transition: background .5s; }
+.prog-seg.done { background: var(--text); }
+.prog-seg.active { background: var(--text3); }
+
+/* ── STATUS STRIP ── */
+.status-strip { flex-shrink: 0; display: flex; align-items: center; border-bottom: 1px solid var(--border); background: var(--surface); }
+.sp { flex: 1; display: flex; align-items: center; gap: 6px; padding: 6px 12px; }
+.sp + .sp { border-left: 1px solid var(--border); }
+.sdot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+.sdot-g { background: var(--green); animation: blink 2.8s infinite; }
+.sdot-g.live { animation-duration: 1.2s; }
+.sdot-o { background: var(--orange); animation: blink 2.8s infinite 1.4s; }
+.sp-txt { font-family: var(--mono); font-size: .45rem; letter-spacing: .1em; color: var(--text3); }
+.sp-txt.live { color: var(--green); }
+
+/* ── MAIN AREA ── */
+.main-area { flex: 1; position: relative; overflow: hidden; }
+
+/* ── SCREENS ── */
+.screen { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity .28s ease; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; background: var(--bg); }
+.screen.active { opacity: 1; pointer-events: all; }
+
+/* ── LAYOUT ── */
+.pad { padding: 0 16px; }
+.g8{height:8px;} .g12{height:12px;} .g16{height:16px;} .g20{height:20px;} .g24{height:24px;}
+
+/* ── BOTTOM NAV ── */
+.bot-nav { flex-shrink: 0; display: none; background: var(--surface); border-top: 1px solid var(--border); }
+.bot-nav.vis { display: flex; }
+.ni { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 8px 4px; border-right: 1px solid var(--border); cursor: pointer; transition: background .15s; }
+.ni:last-child { border-right: none; }
+.ni:hover { background: var(--surface2); }
+.ni.on { background: var(--surface2); }
+.ni-ico { font-size: .9rem; line-height: 1; }
+.ni-lbl { font-family: var(--mono); font-size: .4rem; letter-spacing: .08em; color: var(--text3); }
+.ni.on .ni-lbl { color: var(--text); }
+
+/* ── FOOTER ── */
+.cin-footer { flex-shrink: 0; padding: 4px 16px; text-align: center; font-family: var(--mono); font-size: .4rem; letter-spacing: .06em; color: var(--text3); border-top: 1px solid var(--border); background: var(--surface); }
+
+/* ── BUTTONS ── */
+.btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; background: var(--text); border: none; color: #fff; font-family: var(--mono); font-size: .75rem; font-weight: 500; letter-spacing: .12em; cursor: pointer; border-radius: var(--r); transition: background .18s, opacity .18s; -webkit-appearance: none; }
+.btn:hover { background: #2a2926; }
+.btn:disabled { opacity: .3; cursor: not-allowed; pointer-events: none; }
+.btn-outline { background: transparent; border: 1.5px solid var(--border2); color: var(--text); }
+.btn-outline:hover { border-color: var(--text); background: var(--surface2); }
+.btn-orange { background: var(--orange); }
+.btn-orange:hover { background: #b04800; }
+.btn-green { background: var(--green); }
+.btn-green:hover { background: #155e30; }
+.btn-area { padding: 12px 16px 10px; flex-shrink: 0; background: var(--surface); border-top: 1px solid var(--border); }
+
+/* ── CARDS ── */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r2); margin-bottom: 10px; overflow: hidden; }
+.card-section { padding: 12px 14px; border-bottom: 1px solid var(--border); }
+.card-section:last-child { border-bottom: none; }
+.card-label { font-family: var(--mono); font-size: .5rem; letter-spacing: .14em; color: var(--text3); text-transform: uppercase; margin-bottom: 4px; }
+.card-value { font-family: var(--sans); font-size: .85rem; font-weight: 500; color: var(--text); }
+.card-value.green { color: var(--green); }
+.card-value.orange { color: var(--orange); }
+
+/* ── INPUTS ── */
+.inp-wrap { border: 1.5px solid var(--border2); border-radius: var(--r); background: var(--surface); display: flex; align-items: stretch; min-height: 48px; transition: border-color .2s, box-shadow .2s; margin-bottom: 8px; }
+.inp-wrap:focus-within { border-color: var(--text); box-shadow: 0 0 0 3px rgba(26,25,24,.08); }
+.inp-pre { padding: 0 12px; font-family: var(--mono); font-size: .75rem; color: var(--text3); border-right: 1px solid var(--border); display: flex; align-items: center; flex-shrink: 0; background: var(--surface2); border-radius: var(--r) 0 0 var(--r); }
+.inp-f { flex: 1; background: transparent; border: none; outline: none; color: var(--text); font-family: var(--mono); font-size: .9rem; font-weight: 500; padding: 0 12px; min-width: 0; }
+.inp-f::placeholder { color: var(--border2); font-weight: 400; font-size: .75rem; }
+.inp-suf { padding: 0 12px; font-family: var(--mono); font-size: .6rem; color: var(--text3); display: flex; align-items: center; border-left: 1px solid var(--border); flex-shrink: 0; }
+
+/* ── STEP BADGE ── */
+.step-badge { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: .5rem; letter-spacing: .12em; border: 1px solid var(--border2); padding: 3px 8px; background: var(--surface2); color: var(--text3); border-radius: 4px; margin-bottom: 8px; }
+.badge-dot { width: 5px; height: 5px; background: var(--text); border-radius: 50%; }
+.badge-dot.g { background: var(--green); animation: blink 1.5s infinite; }
+.badge-dot.o { background: var(--orange); animation: blink 1.5s infinite; }
+.screen-title { font-family: var(--sans); font-size: 1.6rem; font-weight: 600; color: var(--text); line-height: 1.15; margin-bottom: 5px; }
+.screen-sub { font-size: .8rem; color: var(--text2); line-height: 1.65; margin-bottom: 16px; }
+
+/* ── OTP BOXES ── */
+.otp-row { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.otp-box { width: 44px; height: 54px; border: 2px solid var(--border); border-radius: var(--r); background: var(--surface); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 1.4rem; font-weight: 600; color: var(--border2); transition: all .25s; }
+.otp-box.lit { border-color: var(--text3); background: var(--surface2); }
+.otp-box.done { border-color: var(--text); background: var(--text); color: #fff; }
+@keyframes digitPop { 0%{transform:translateY(10px) scale(.7);opacity:0;} 65%{transform:translateY(-2px) scale(1.05);} 100%{transform:translateY(0) scale(1);opacity:1;} }
+.digit-in { display: inline-block; animation: digitPop .28s cubic-bezier(.34,1.56,.64,1) both; }
+
+/* ── SSID CHECK RESULT ── */
+.dir-result { display: none; border-radius: var(--r); padding: 10px 12px; margin-bottom: 10px; }
+.dir-result.taken { display: flex; background: var(--red-bg); border: 1px solid var(--red-border); align-items: flex-start; gap: 10px; }
+.dir-result.avail { display: flex; background: var(--green-bg); border: 1px solid var(--green-border); align-items: flex-start; gap: 10px; }
+.dir-ico { font-size: 1rem; flex-shrink: 0; }
+.dir-txt { flex: 1; }
+.dir-main { font-family: var(--mono); font-size: .6rem; letter-spacing: .1em; margin-bottom: 2px; }
+.dir-sub { font-size: .65rem; line-height: 1.5; color: var(--text2); }
+.dir-result.taken .dir-main { color: var(--red); }
+.dir-result.avail .dir-main { color: var(--green); }
+
+/* ── PAYMENT ── */
+.amount-card { background: var(--surface); border: 1px solid var(--orange-border); border-radius: var(--r2); padding: 20px 16px; text-align: center; margin-bottom: 14px; }
+.amount-main { font-family: var(--mono); font-size: 3rem; font-weight: 600; color: var(--orange); line-height: 1; }
+.amount-lbl { font-family: var(--mono); font-size: .55rem; letter-spacing: .14em; color: var(--orange); margin-bottom: 6px; opacity: .7; }
+.amount-cycle { font-family: var(--sans); font-size: .75rem; color: var(--text3); margin-top: 5px; }
+
+.upi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.upi-tile { border: 1.5px solid var(--border2); background: var(--surface); padding: 14px 8px; min-height: 70px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; cursor: pointer; transition: all .2s; border-radius: var(--r); position: relative; }
+.upi-tile:hover { background: var(--surface2); }
+.upi-tile.sel { border-color: var(--text); background: var(--surface2); }
+.upi-tile-chk { position: absolute; top: 6px; right: 8px; font-family: var(--mono); font-size: .5rem; color: transparent; }
+.upi-tile.sel .upi-tile-chk { color: var(--text); }
+.upi-tile-ico { font-size: 1.3rem; }
+.upi-tile-lbl { font-family: var(--mono); font-size: .5rem; letter-spacing: .06em; color: var(--text2); text-align: center; line-height: 1.4; }
+.upi-tile.sel .upi-tile-lbl { color: var(--text); font-weight: 500; }
+
+.gift-section { display: none; background: var(--orange-bg); border: 1px solid var(--orange-border); border-radius: var(--r); padding: 16px; margin-bottom: 12px; text-align: center; }
+.gift-section.vis { display: block; }
+.gift-qr { width: 120px; height: 120px; background: #fff; margin: 0 auto 10px; padding: 6px; border: 1.5px solid var(--border2); border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+.gift-lbl { font-family: var(--mono); font-size: .55rem; letter-spacing: .1em; color: var(--orange); margin-bottom: 6px; }
+.gift-note { font-size: .6rem; color: var(--text3); line-height: 1.5; margin-bottom: 10px; }
+
+/* ── PROCESSING OVERLAY ── */
+.proc-ov, .succ-ov { position: absolute; inset: 0; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; opacity: 0; pointer-events: none; transition: opacity .3s; padding: 0 24px; }
+.proc-ov.vis, .succ-ov.vis { opacity: 1; pointer-events: all; }
+.spinner { width: 44px; height: 44px; border: 2px solid var(--border); border-top-color: var(--text); border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to{transform:rotate(360deg);} }
+.proc-lbl { font-family: var(--mono); font-size: .75rem; letter-spacing: .12em; color: var(--text); }
+.proc-sub { font-size: .7rem; color: var(--text3); text-align: center; line-height: 1.6; }
+.succ-check { width: 56px; height: 56px; background: var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; animation: popIn .4s cubic-bezier(.34,1.56,.64,1) both; }
+@keyframes popIn { 0%{transform:scale(0);opacity:0;} 100%{transform:scale(1);opacity:1;} }
+.succ-title { font-family: var(--sans); font-size: 1.2rem; font-weight: 600; color: var(--text); }
+.succ-amt { font-family: var(--mono); font-size: 2rem; font-weight: 600; color: var(--orange); }
+.receipt-card { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; margin-bottom: 14px; }
+.rc-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 14px; border-bottom: 1px solid var(--border); font-size: .7rem; }
+.rc-row:last-child { border-bottom: none; }
+.rc-key { color: var(--text3); font-family: var(--mono); }
+.rc-val { color: var(--text2); font-family: var(--mono); font-size: .65rem; }
+.rc-val.green { color: var(--green); font-weight: 500; }
+
+/* ── VERIFY ── */
+.verify-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r2); padding: 14px; margin-bottom: 12px; }
+.verify-expected { font-family: var(--mono); font-size: .95rem; font-weight: 600; color: var(--text); padding: 10px 12px; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r); margin-bottom: 10px; word-break: break-all; }
+.verify-input-row { display: flex; border: 1.5px solid var(--border2); border-radius: var(--r); min-height: 48px; margin-bottom: 6px; transition: border-color .25s, box-shadow .25s; overflow: hidden; }
+.verify-input-row.error { border-color: var(--red); box-shadow: 0 0 0 3px rgba(184,50,50,.1); animation: shake .35s; }
+.verify-input-row.success { border-color: var(--green); box-shadow: 0 0 0 3px rgba(26,107,58,.1); }
+@keyframes shake { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-5px);} 75%{transform:translateX(5px);} 50%{transform:translateX(-3px);} }
+.verify-inp { flex: 1; background: transparent; border: none; outline: none; font-family: var(--mono); font-size: .85rem; font-weight: 500; padding: 0 12px; color: var(--text); }
+.verify-inp::placeholder { color: var(--border2); font-weight: 400; font-size: .7rem; }
+.verify-status { font-size: .65rem; min-height: 18px; line-height: 1.5; margin-bottom: 10px; padding: 0 2px; }
+.verify-status.err { color: var(--red); }
+.verify-status.ok { color: var(--green); font-weight: 500; }
+
+/* ── CHECKLIST ── */
+.checklist { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r2); overflow: hidden; }
+.check-item { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-bottom: 1px solid var(--border); opacity: .2; transition: opacity .35s; }
+.check-item:last-child { border-bottom: none; }
+.check-item.done { opacity: 1; }
+.check-item.running { opacity: .6; }
+.ci-box { width: 22px; height: 22px; border: 1.5px solid var(--border2); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: .6rem; position: relative; }
+.check-item.done .ci-box { border-color: var(--green); background: var(--green); color: #fff; }
+.ci-spinner { position: absolute; inset: -1px; border: 1.5px solid transparent; border-top: 1.5px solid var(--text); border-radius: 50%; animation: spin .7s linear infinite; display: none; }
+.check-item.running .ci-spinner { display: block; }
+.ci-text { flex: 1; font-size: .7rem; color: var(--text2); line-height: 1.4; }
+.ci-tick { font-size: .6rem; color: transparent; }
+.check-item.done .ci-tick { color: var(--green); }
+
+/* ── LIVE SESSION ── */
+.live-hero { display: flex; flex-direction: column; align-items: center; padding: 18px 16px 12px; }
+.live-badge-row { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: .5rem; letter-spacing: .12em; color: var(--green); background: var(--green-bg); border: 1px solid var(--green-border); padding: 4px 10px; border-radius: 20px; margin-bottom: 14px; }
+.live-badge-dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; animation: blink 1.2s infinite; }
+.broadcast-ring { width: 90px; height: 90px; border: 2px solid var(--text); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; position: relative; animation: ringPulse 3s ease-in-out infinite; }
+.broadcast-ring::before, .broadcast-ring::after { content: ''; position: absolute; border: 1px solid rgba(26,25,24,.15); border-radius: 50%; animation: ringOut 3s ease-out infinite; }
+.broadcast-ring::before { inset: -10px; animation-delay: 0s; }
+.broadcast-ring::after { inset: -22px; animation-delay: .8s; }
+@keyframes ringPulse { 0%,100%{box-shadow:0 0 0 4px rgba(26,25,24,.05);} 50%{box-shadow:0 0 0 10px rgba(26,25,24,.1);} }
+@keyframes ringOut { 0%{opacity:.5;transform:scale(1);} 100%{opacity:0;transform:scale(1.4);} }
+.broadcast-ico { font-size: 2rem; animation: float 3s ease-in-out infinite; }
+@keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-4px);} }
+.live-ssid-name { font-family: var(--mono); font-size: 1.1rem; font-weight: 600; color: var(--text); text-align: center; word-break: break-all; margin-bottom: 4px; }
+.live-sub { font-family: var(--mono); font-size: .5rem; letter-spacing: .1em; color: var(--text3); }
+
+/* Live stats */
+.live-stats { display: flex; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--surface); margin-bottom: 10px; }
+.ls-cell { flex: 1; padding: 10px 0; text-align: center; border-right: 1px solid var(--border); }
+.ls-cell:last-child { border-right: none; }
+.ls-num { font-family: var(--mono); font-size: 1.1rem; font-weight: 600; line-height: 1; margin-bottom: 3px; color: var(--text); }
+.ls-lbl { font-family: var(--mono); font-size: .4rem; letter-spacing: .1em; color: var(--text3); }
+
+/* Data meter */
+.data-meter { margin: 0 16px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 10px 12px; }
+.dm-top { display: flex; justify-content: space-between; margin-bottom: 5px; }
+.dm-lbl { font-family: var(--mono); font-size: .45rem; letter-spacing: .1em; color: var(--text3); }
+.dm-val { font-family: var(--mono); font-size: .7rem; font-weight: 500; color: var(--text); }
+.dm-bar { height: 5px; background: var(--surface2); border-radius: 3px; overflow: hidden; border: 1px solid var(--border); }
+.dm-fill { height: 100%; background: var(--text); border-radius: 3px; transition: width 2s ease, background .5s; }
+.dm-fill.warn { background: var(--orange); }
+.dm-fill.crit { background: var(--red); }
+.dm-speed { font-family: var(--mono); font-size: .4rem; color: var(--text3); margin-top: 4px; display: flex; justify-content: space-between; }
+
+/* Ticker */
+.ticker-row { overflow: hidden; flex-shrink: 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 4px 0; background: var(--text); }
+.ticker-inner { display: flex; white-space: nowrap; animation: tickMove 22s linear infinite; }
+@keyframes tickMove { 0%{transform:translateX(0);} 100%{transform:translateX(-50%);} }
+.tick-item { font-family: var(--mono); font-size: .5rem; letter-spacing: .1em; color: rgba(255,255,255,.7); padding: 0 14px; flex-shrink: 0; }
+
+/* Node bar */
+.node-bar-row { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-bottom: 1px solid var(--border); background: var(--surface); }
+.nb-lbl { font-family: var(--mono); font-size: .45rem; letter-spacing: .1em; color: var(--text3); flex-shrink: 0; }
+.nb-dots { display: flex; gap: 3px; flex: 1; }
+.nbd { width: 12px; height: 12px; border-radius: 2px; border: 1px solid var(--border2); background: transparent; flex-shrink: 0; transition: all .3s; }
+.nbd.lit { border-width: 0; }
+.nb-count { font-family: var(--mono); font-size: .45rem; color: var(--text3); flex-shrink: 0; }
+
+/* ── ID CARD ── */
+.id-card { margin: 12px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r2); overflow: hidden; }
+.id-header { background: var(--text); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; }
+.id-header-lbl { font-family: var(--mono); font-size: .45rem; letter-spacing: .12em; color: rgba(255,255,255,.6); }
+.id-active-row { display: flex; align-items: center; gap: 4px; }
+.id-active-dot { width: 5px; height: 5px; background: #4ade80; border-radius: 50%; animation: blink 1.5s infinite; }
+.id-active-txt { font-family: var(--mono); font-size: .4rem; color: #4ade80; letter-spacing: .1em; }
+.id-body { padding: 14px 16px; }
+.id-ssid-lbl { font-family: var(--mono); font-size: .4rem; letter-spacing: .14em; color: var(--text3); margin-bottom: 4px; }
+.id-ssid-big { font-family: var(--mono); font-size: 1.1rem; font-weight: 600; color: var(--text); margin-bottom: 14px; }
+.id-grid { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--border); }
+.id-field { padding: 8px 0; }
+.id-field:nth-child(odd) { padding-right: 10px; border-right: 1px solid var(--border); }
+.id-field:nth-child(even) { padding-left: 10px; }
+.id-f-lbl { font-family: var(--mono); font-size: .38rem; letter-spacing: .12em; color: var(--text3); margin-bottom: 2px; }
+.id-f-val { font-size: .65rem; color: var(--text2); }
+.id-f-val.green { color: var(--green); font-weight: 500; }
+.id-footer { background: var(--surface2); border-top: 1px solid var(--border); padding: 6px 14px; display: flex; justify-content: space-between; align-items: center; }
+.id-f-cin { font-family: var(--mono); font-size: .35rem; color: var(--text3); }
+
+/* ── MINI STATS ── */
+.mini-stats { display: flex; background: var(--surface); border-bottom: 1px solid var(--border); }
+.mst { flex: 1; padding: 10px 0; text-align: center; border-right: 1px solid var(--border); }
+.mst:last-child { border-right: none; }
+.mst-num { font-family: var(--mono); font-size: 1rem; font-weight: 600; color: var(--text); line-height: 1; margin-bottom: 3px; }
+.mst-lbl { font-family: var(--mono); font-size: .4rem; letter-spacing: .08em; color: var(--text3); }
+
+/* ── SESSION SUMMARY ── */
+.sum-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r2); overflow: hidden; margin: 0 16px 12px; }
+.sum-hdr { padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--surface2); }
+.sum-hdr-lbl { font-family: var(--mono); font-size: .45rem; letter-spacing: .14em; color: var(--text3); }
+.sum-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 14px; border-bottom: 1px solid var(--border); font-size: .7rem; }
+.sum-row:last-child { border-bottom: none; }
+.sum-key { color: var(--text3); font-family: var(--mono); font-size: .6rem; }
+.sum-val { color: var(--text2); font-family: var(--mono); font-size: .65rem; text-align: right; }
+.sum-val.green { color: var(--green); font-weight: 500; }
+.sum-val.orange { color: var(--orange); }
+.persona-bars { padding: 10px 14px; border-bottom: 1px solid var(--border); }
+.pbar { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
+.pbar:last-child { margin-bottom: 0; }
+.pb-name { font-family: var(--mono); font-size: .5rem; min-width: 40px; }
+.pb-track { flex: 1; height: 4px; background: var(--surface2); border-radius: 2px; overflow: hidden; border: 1px solid var(--border); }
+.pb-fill { height: 100%; border-radius: 2px; transition: width .8s ease; }
+.pb-pct { font-family: var(--mono); font-size: .4rem; color: var(--text3); min-width: 24px; text-align: right; }
+.sum-text-box { padding: 10px 14px; }
+.sum-text-lbl { font-family: var(--mono); font-size: .4rem; letter-spacing: .12em; color: var(--text3); margin-bottom: 5px; }
+.sum-text-body { font-size: .65rem; color: var(--text2); line-height: 1.7; border-left: 2px solid var(--border2); padding-left: 8px; }
+
+/* Metal/persona strip */
+.metal-strip { height: 6px; display: flex; margin: 0 16px 12px; border-radius: 3px; overflow: hidden; }
+.metal-seg { height: 100%; transition: all .6s; }
+
+/* ── INBOX ── */
+.inbox-email { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r2); margin: 0 16px 10px; overflow: hidden; }
+.email-color-strip { height: 4px; display: flex; }
+.email-strip-seg { height: 100%; }
+.email-hdr { padding: 12px 14px; border-bottom: 1px solid var(--border); }
+.email-from { font-family: var(--mono); font-size: .55rem; color: var(--green); margin-bottom: 2px; }
+.email-to { font-family: var(--mono); font-size: .45rem; color: var(--text3); margin-bottom: 6px; }
+.email-subject { font-family: var(--mono); font-size: .55rem; font-weight: 500; color: var(--text); letter-spacing: .04em; }
+.email-body { padding: 12px 14px; }
+.email-stat { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid var(--border); font-family: var(--mono); font-size: .55rem; }
+.email-stat:last-of-type { border-bottom: none; }
+.esk { color: var(--text3); }
+.esv { color: var(--text2); }
+.email-summary { background: var(--surface2); border-radius: var(--r); padding: 10px 12px; margin-top: 8px; font-size: .65rem; color: var(--text2); line-height: 1.65; }
+.email-nodes { display: flex; gap: 3px; margin-top: 8px; flex-wrap: wrap; }
+.email-nd { width: 10px; height: 10px; border-radius: 2px; }
+.email-foot { padding: 8px 14px; border-top: 1px solid var(--border); font-family: var(--mono); font-size: .38rem; color: var(--text3); text-align: center; background: var(--surface2); }
+.log-entry { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-bottom: 1px solid var(--border); font-size: .6rem; cursor: pointer; transition: background .15s; background: var(--surface); }
+.log-entry:hover { background: var(--surface2); }
+.log-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+.log-ts { font-family: var(--mono); font-size: .45rem; color: var(--text3); min-width: 44px; }
+.log-sender { font-family: var(--mono); font-size: .45rem; color: var(--text2); flex-shrink: 0; }
+.log-subj { flex: 1; font-family: var(--mono); font-size: .45rem; color: var(--text3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.log-arrow { color: var(--text3); flex-shrink: 0; }
+
+/* ── DD DISPLAY (16:9) ── */
+#sc-9 { background: #0a0a0a; display: flex; flex-direction: column; color: #fff; }
+.dsp-hdr { height: 40px; flex-shrink: 0; background: #111; border-bottom: 1px solid #222; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; }
+.dsp-brand { font-family: var(--mono); font-size: .8rem; font-weight: 600; color: #fff; letter-spacing: .14em; }
+.dsp-center { display: flex; align-items: center; gap: 6px; }
+.dsp-live-dot { width: 6px; height: 6px; background: #4ade80; border-radius: 50%; animation: blink 1.5s infinite; }
+.dsp-live-lbl { font-family: var(--mono); font-size: .45rem; color: #4ade80; letter-spacing: .12em; }
+.dsp-r { display: flex; align-items: center; gap: 6px; }
+.dsp-time { font-family: var(--mono); font-size: .5rem; color: #555; }
+.btn-dd-exit { background: transparent; border: 1px solid #333; color: #888; font-family: var(--mono); font-size: .45rem; padding: 4px 8px; cursor: pointer; border-radius: 4px; min-height: 24px; }
+.btn-dd-exit:hover { border-color: #666; color: #ccc; }
+.dsp-main { display: grid; grid-template-columns: 2fr 1fr; gap: 1px; background: #222; flex-shrink: 0; aspect-ratio: 16/9; }
+.dsp-panel { background: #0e0e0e; display: flex; flex-direction: column; padding: 10px 12px; overflow: hidden; }
+.dsp-panel-lbl { font-family: var(--mono); font-size: .4rem; letter-spacing: .16em; color: #555; margin-bottom: 6px; flex-shrink: 0; }
+.dd-msg-list { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 1px; overflow: hidden; }
+.dd-msg { display: flex; align-items: center; gap: 6px; padding: 4px 6px; animation: msgIn .25s ease both; }
+@keyframes msgIn { from{opacity:0;transform:translateX(-6px);} to{opacity:1;transform:none;} }
+.dd-sq { width: 7px; height: 7px; border-radius: 1px; flex-shrink: 0; }
+.dd-id { font-family: var(--mono); font-size: .55rem; font-weight: 600; min-width: 36px; flex-shrink: 0; }
+.dd-txt { font-family: var(--mono); font-size: .55rem; flex: 1; line-height: 1.4; }
+.dd-ts { font-family: var(--mono); font-size: .4rem; opacity: .4; flex-shrink: 0; }
+.right-panel { border-left: 1px solid #1a1a1a; gap: 8px; }
+.dd-node-dots { display: flex; gap: 3px; flex-wrap: wrap; }
+.nd-dd { width: 11px; height: 11px; border-radius: 2px; }
+.dd-ssid-wrap { border: 1px solid #222; background: #070707; padding: 8px; text-align: center; border-radius: 4px; }
+.dd-ssid-lbl { font-family: var(--mono); font-size: .35rem; letter-spacing: .12em; color: #555; margin-bottom: 2px; }
+.dd-ssid-big { font-family: var(--mono); font-size: .6rem; font-weight: 600; color: #fff; word-break: break-all; margin-bottom: 2px; }
+.dd-url { font-family: var(--mono); font-size: .45rem; color: #4a8aff; }
+.dsp-ticker { flex-shrink: 0; overflow: hidden; background: #111; border-top: 1px solid #222; padding: 3px 0; }
+.dsp-footer { height: 22px; flex-shrink: 0; background: #111; border-top: 1px solid #222; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; }
+.dsp-ft { font-family: var(--mono); font-size: .38rem; color: #555; }
+
+/* ── ADMIN SHEET ── */
+#adm-sheet { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%) translateY(100%); width: 100%; max-width: 430px; height: 90vh; background: var(--surface); border-top: 2px solid var(--text); z-index: 4000; display: flex; flex-direction: column; transition: transform .38s cubic-bezier(.32,0,.06,1); overflow: hidden; }
+#adm-sheet.up { transform: translateX(-50%) translateY(0); }
+#adm-dim { position: fixed; inset: 0; background: rgba(26,25,24,.5); z-index: 3999; opacity: 0; pointer-events: none; transition: opacity .35s; }
+#adm-dim.on { opacity: 1; pointer-events: all; }
+.adm-hdr { background: var(--text); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+.adm-title { font-family: var(--mono); font-size: .65rem; color: #fff; letter-spacing: .12em; }
+.adm-ssid-sub { font-family: var(--mono); font-size: .4rem; color: rgba(255,255,255,.5); margin-top: 1px; }
+.btn-end { background: transparent; border: 1px solid var(--red); color: var(--red); font-family: var(--mono); font-size: .5rem; padding: 0 10px; min-height: 30px; cursor: pointer; border-radius: 4px; animation: endPulse 2.5s ease-in-out infinite; }
+@keyframes endPulse { 0%,100%{opacity:1;} 50%{opacity:.5;} }
+.btn-adm-close { background: transparent; border: 1px solid rgba(255,255,255,.2); color: rgba(255,255,255,.7); font-family: var(--mono); font-size: .5rem; padding: 0 8px; min-height: 30px; cursor: pointer; border-radius: 4px; }
+.adm-data { padding: 10px 14px; background: var(--surface2); border-bottom: 1px solid var(--border); flex-shrink: 0; }
+.node-sec { padding: 8px 14px; border-bottom: 1px solid var(--border); flex-shrink: 0; background: var(--surface); }
+.node-sec-lbl { font-family: var(--mono); font-size: .45rem; letter-spacing: .1em; color: var(--text3); margin-bottom: 6px; }
+.node-grid { display: flex; gap: 5px; flex-wrap: wrap; }
+.ndot { width: 28px; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
+.nd-sq { width: 22px; height: 22px; border-radius: 4px; transition: transform .15s; }
+.ndot:hover .nd-sq { transform: scale(1.15); }
+.nd-lbl { font-family: var(--mono); font-size: .4rem; }
+.chat-sec { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.chat-bar { padding: 6px 12px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; background: var(--surface2); }
+.chat-toggle-btn { display: flex; align-items: center; gap: 5px; background: transparent; border: 1px solid var(--border2); color: var(--text2); font-family: var(--mono); font-size: .45rem; padding: 4px 8px; cursor: pointer; border-radius: 4px; transition: all .2s; }
+.chat-toggle-btn.on { border-color: var(--text); background: var(--text); color: #fff; }
+.btn-dd-open { background: transparent; border: 1px solid var(--blue); color: var(--blue); font-family: var(--mono); font-size: .4rem; padding: 4px 8px; cursor: pointer; border-radius: 4px; min-height: 26px; }
+.chat-log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; min-height: 0; background: var(--bg); }
+.cmsg { display: flex; align-items: flex-start; gap: 6px; padding: 5px 12px; border-bottom: 1px solid rgba(0,0,0,.04); }
+.cmt { font-family: var(--mono); font-size: .38rem; color: var(--text3); flex-shrink: 0; padding-top: 3px; min-width: 28px; }
+.cmsq { width: 6px; height: 6px; border-radius: 1px; flex-shrink: 0; margin-top: 3px; }
+.cmid { font-family: var(--mono); font-size: .6rem; font-weight: 600; flex-shrink: 0; }
+.cmarr { font-size: .4rem; color: var(--text3); flex-shrink: 0; padding-top: 2px; }
+.cmtxt { font-size: .65rem; flex: 1; line-height: 1.5; color: var(--text2); }
+.chat-inp { display: flex; align-items: stretch; border-top: 1px solid var(--border); flex-shrink: 0; background: var(--surface); }
+.ci-in { flex: 1; background: transparent; border: none; outline: none; color: var(--text); font-family: var(--mono); font-size: .75rem; padding: 10px 10px; }
+.ci-in::placeholder { color: var(--border2); font-size: .65rem; }
+.ci-snd { padding: 10px 14px; background: var(--text); border: none; color: #fff; font-family: var(--mono); font-size: .5rem; cursor: pointer; min-height: 44px; transition: background .15s; }
+.ci-snd:hover { background: #2a2926; }
+
+/* ── MODAL ── */
+.mod-ov { position: fixed; inset: 0; background: rgba(26,25,24,.6); z-index: 7000; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .25s; }
+.mod-ov.open { opacity: 1; pointer-events: all; }
+.mod-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r2); padding: 22px 20px; max-width: 310px; width: calc(100% - 40px); box-shadow: 0 20px 60px rgba(0,0,0,.2); }
+.mod-ico { font-size: 1.6rem; text-align: center; margin-bottom: 8px; }
+.mod-title { font-family: var(--sans); font-size: .95rem; font-weight: 600; color: var(--text); text-align: center; margin-bottom: 6px; }
+.mod-sub { font-size: .7rem; color: var(--text2); line-height: 1.7; text-align: center; margin-bottom: 16px; }
+.mod-sub strong { color: var(--text); font-weight: 600; }
+.mod-btns { display: flex; gap: 8px; }
+.mod-stay { flex: 1; min-height: 42px; background: transparent; border: 1px solid var(--border2); color: var(--text2); font-family: var(--mono); font-size: .6rem; cursor: pointer; border-radius: var(--r); }
+.mod-end { flex: 2; min-height: 42px; background: var(--red); border: none; color: #fff; font-family: var(--mono); font-size: .6rem; cursor: pointer; border-radius: var(--r); }
+
+/* ── TAPE OVERLAY (end session) ── */
+#tape-ov { position: fixed; inset: 0; background: var(--bg); z-index: 8000; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .35s; padding: 24px; }
+#tape-ov.open { opacity: 1; pointer-events: all; }
+.tape-card { width: 100%; max-width: 340px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r2); padding: 24px 20px; }
+.tape-title { font-family: var(--mono); font-size: .55rem; letter-spacing: .18em; color: var(--text3); margin-bottom: 16px; text-align: center; }
+.tape-prog-lbl { font-family: var(--mono); font-size: .6rem; color: var(--text2); margin-bottom: 6px; text-align: center; }
+.tape-prog-bar { height: 4px; background: var(--surface2); border-radius: 2px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 14px; }
+.tape-prog-fill { height: 100%; background: var(--text); border-radius: 2px; width: 0; transition: width .1s; }
+.tape-term { background: var(--bg); border: 1px solid var(--border); border-radius: var(--r); padding: 10px 12px; font-family: var(--mono); font-size: .6rem; color: var(--text2); line-height: 2; }
+.tape-line { display: block; opacity: 0; transition: opacity .2s; }
+.tape-line.show { opacity: 1; }
+.tape-spinner { width: 36px; height: 36px; border: 2px solid var(--border); border-top-color: var(--text); border-radius: 50%; animation: spin .8s linear infinite; margin: 0 auto 16px; }
+
+/* ── NODE MODAL ── */
+#node-modal { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%) translateY(100%); width: 100%; max-width: 430px; background: var(--surface); border-top: 1px solid var(--border); z-index: 5000; transition: transform .3s; padding: 16px; border-radius: var(--r2) var(--r2) 0 0; box-shadow: 0 -8px 30px rgba(0,0,0,.1); }
+#node-modal.up { transform: translateX(-50%) translateY(0); }
+.nm-title { font-family: var(--mono); font-size: .75rem; font-weight: 600; margin-bottom: 10px; }
+.nm-row { display: flex; justify-content: space-between; font-family: var(--mono); font-size: .65rem; color: var(--text3); padding: 6px 0; border-bottom: 1px solid var(--border); }
+.nm-val { color: var(--text2); }
+.btn-nm-close { margin-top: 10px; min-height: 40px; width: 100%; border: 1px solid var(--border2); color: var(--text2); font-family: var(--mono); font-size: .6rem; cursor: pointer; background: transparent; border-radius: var(--r); }
+
+/* ── TOAST ── */
+#toast { position: fixed; bottom: 70px; left: 50%; transform: translateX(-50%) translateY(12px); background: var(--text); color: #fff; padding: 7px 14px; font-family: var(--mono); font-size: .6rem; letter-spacing: .04em; border-radius: var(--r); opacity: 0; transition: all .22s; z-index: 9100; white-space: nowrap; pointer-events: none; }
+
+/* ── EXPAND ABOUT ── */
+.expand-strip { display: flex; align-items: center; border: 1px solid var(--border); background: var(--surface); border-radius: var(--r); cursor: pointer; user-select: none; transition: background .15s; }
+.expand-strip:hover { background: var(--surface2); }
+.es-left { flex: 1; display: flex; align-items: center; gap: 8px; padding: 10px 12px; }
+.es-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--border2); }
+.expand-strip.open .es-dot { background: var(--text); }
+.es-lbl { font-family: var(--mono); font-size: .5rem; letter-spacing: .1em; color: var(--text2); }
+.es-arr { padding: 10px 12px; font-size: .5rem; color: var(--text3); border-left: 1px solid var(--border); flex-shrink: 0; transition: transform .25s; }
+.expand-strip.open .es-arr { transform: rotate(90deg); }
+.expand-body { max-height: 0; overflow: hidden; transition: max-height .38s cubic-bezier(.4,0,.2,1); }
+.expand-body.open { max-height: 400px; }
+.expand-inner { background: var(--surface); border: 1px solid var(--border); border-top: none; border-radius: 0 0 var(--r) var(--r); padding: 12px 14px; }
+.tline { display: flex; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--border); }
+.tline:last-child { border-bottom: none; }
+.t-prompt { font-family: var(--mono); font-size: .6rem; color: var(--text3); flex-shrink: 0; padding-top: 1px; }
+.t-text { font-size: .7rem; color: var(--text2); line-height: 1.65; }
+.t-text strong { color: var(--text); font-weight: 600; }
+
+/* ── IPN DANCING MODE in chat ── */
+.cmsg.ipn-style { border-left: 3px solid; }
+
+/* ── MISC ── */
+.section-label { font-family: var(--mono); font-size: .45rem; letter-spacing: .14em; color: var(--text3); display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.section-label::before, .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(5px);} to{opacity:1;transform:none;} }
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- NODE MODAL -->
+<div id="node-modal">
+  <div class="nm-title" id="nm-title">NODE INFO</div>
+  <div class="nm-row"><span>DEVICE</span><span class="nm-val" id="nm-dev">—</span></div>
+  <div class="nm-row"><span>JOINED</span><span class="nm-val" id="nm-joined">—</span></div>
+  <div class="nm-row"><span>MESSAGES</span><span class="nm-val" id="nm-msgs">—</span></div>
+  <div class="nm-row"><span>STATUS</span><span class="nm-val" style="color:var(--green);">● CONNECTED</span></div>
+  <button class="btn-nm-close" onclick="closeNodeModal()">✕ CLOSE</button>
+</div>
+
+<!-- END SESSION MODAL -->
+<div class="mod-ov" id="mod-end">
+  <div class="mod-box">
+    <div class="mod-ico">⏹</div>
+    <div class="mod-title">End Session?</div>
+    <div class="mod-sub">Disconnect <strong id="m-users">—</strong> and stop recording.<br><br>Summary will be sent to <strong id="m-email-show">—</strong> from <strong>101@ipnotec.com</strong>. Cache cleared after.</div>
+    <div class="mod-btns">
+      <button class="mod-stay" onclick="document.getElementById('mod-end').classList.remove('open')">✕ Stay</button>
+      <button class="mod-end" onclick="doEndSession()">⏹ End Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- TAPE OVERLAY -->
+<div id="tape-ov">
+  <div class="tape-card">
+    <div class="tape-title">PROCESSING SESSION</div>
+    <div class="tape-spinner"></div>
+    <div class="tape-prog-lbl" id="tape-lbl">Initialising…</div>
+    <div class="tape-prog-bar"><div class="tape-prog-fill" id="tape-fill"></div></div>
+    <div class="tape-term">
+      <span class="tape-line" id="tl0">› Encrypting session data…</span>
+      <span class="tape-line" id="tl1">› Generating summary…</span>
+      <span class="tape-line" id="tl2">› Preparing email dispatch…</span>
+      <span class="tape-line" id="tl3">› Sending to 101@ipnotec.com…</span>
+      <span class="tape-line" id="tl4">› Clearing cache…</span>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN DIM + SHEET -->
+<div id="adm-dim" onclick="closeAdmin()"></div>
+<div id="adm-sheet">
+  <div class="adm-hdr">
+    <div>
+      <div class="adm-title">⬡ Admin Panel</div>
+      <div class="adm-ssid-sub" id="adm-ssid-sub">IPNOTEC_ · Permanent Bond</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <button class="btn-end" onclick="askEnd()">⏹ END</button>
+      <button class="btn-adm-close" onclick="closeAdmin()">✕</button>
+    </div>
+  </div>
+  <div class="adm-data">
+    <div class="dm-top"><div class="dm-lbl">SESSION DATA METER</div><div class="dm-val" id="adm-dm-val">0 MB</div></div>
+    <div class="dm-bar"><div class="dm-fill" id="adm-dm-fill" style="width:0%;"></div></div>
+    <div class="dm-speed"><span id="adm-dm-dn">↓ 0 Mbps</span><span id="adm-dm-up">↑ 0 Mbps</span></div>
+  </div>
+  <div class="node-sec">
+    <div class="node-sec-lbl">NODES · <span id="node-count">1</span> / 11</div>
+    <div class="node-grid" id="node-grid"></div>
+  </div>
+  <div class="chat-sec">
+    <div class="chat-bar">
+      <button class="chat-toggle-btn" id="chat-toggle-btn" onclick="toggleIPNMode()">⬡ IPNOTEC MODE</button>
+      <button class="btn-dd-open" onclick="goDD()">📺 DD DISPLAY</button>
+    </div>
+    <div class="chat-log" id="chat-log"><div style="text-align:center;padding:16px;font-family:var(--mono);font-size:.6rem;color:var(--text3);">Room open · Waiting for connections</div></div>
+    <div class="chat-inp">
+      <input class="ci-in" id="ci-in" placeholder="Type a message · max 200 chars" maxlength="200" onkeydown="if(event.key==='Enter')sendMsg()">
+      <button class="ci-snd" onclick="sendMsg()">SEND</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ MAIN SHELL ═══════ -->
+<div class="shell" id="shell">
+
+  <!-- STATUS BAR -->
+  <div class="sbar">
+    <div class="sb-brand">IPNOTEC HOTSPOT</div>
+    <div class="sb-r">
+      <div class="sb-live-row" id="sb-live-row"><div class="sb-live-dot"></div><div class="sb-live-lbl">LIVE</div></div>
+      <div class="sb-step" id="sb-step"></div>
+      <button class="sb-back" id="sb-back-btn" onclick="goBack()">← Back</button>
+      <div class="sb-dt"><div class="sb-day" id="sb-day">—</div><div class="sb-time" id="sb-time">—</div></div>
+    </div>
+  </div>
+
+  <!-- PROGRESS BAR -->
+  <div class="progress-bar" id="progress-bar" style="display:none;">
+    <div class="prog-seg" id="pg0"></div>
+    <div class="prog-seg" id="pg1"></div>
+    <div class="prog-seg" id="pg2"></div>
+  </div>
+
+  <!-- STATUS STRIP -->
+  <div class="status-strip">
+    <div class="sp"><div class="sdot sdot-g" id="sdot-g"></div><div class="sp-txt" id="sp-txt-1">Hotspot · Ready</div></div>
+    <div class="sp"><div class="sdot sdot-o"></div><div class="sp-txt" id="sp-txt-2">Data · Standby</div></div>
+  </div>
+
+  <!-- MAIN AREA -->
+  <div class="main-area">
+
+    <!-- ═══ SC-0 LANDING ═══ -->
+    <div class="screen active" id="sc-0">
+      <div class="pad">
+        <div class="g24"></div>
+        <div style="text-align:center;margin-bottom:20px;">
+          <div style="font-family:var(--mono);font-size:2.4rem;font-weight:600;letter-spacing:.08em;color:var(--text);line-height:1;margin-bottom:6px;">IPNOTEC</div>
+          <div style="font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;color:var(--text3);">VERIFIED HOTSPOT NETWORK · INDIA</div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:16px;margin-bottom:14px;">
+          <div style="font-size:.8rem;color:var(--text2);line-height:1.7;font-style:italic;">Your Identity. Your Signal. Your IPNOTEC Hotspot.</div>
+        </div>
+        <div style="height:1px;background:var(--border);margin-bottom:14px;"></div>
+        <div class="section-label">EMAIL ADDRESS</div>
+        <div class="inp-wrap">
+          <div class="inp-pre">✉</div>
+          <input class="inp-f" id="email-in" type="email" placeholder="you@email.com" autocomplete="email" oninput="onEmailInput(this)">
+        </div>
+        <div class="g8"></div>
+        <button class="btn" id="btn-send-otp" disabled onclick="startOTP()">Authenticate →</button>
+        <div style="font-family:var(--mono);font-size:.45rem;color:var(--text3);text-align:center;margin-top:8px;letter-spacing:.04em;">By continuing you agree to IPNOTEC Terms & Privacy Policy</div>
+        <div class="g14" style="height:14px;"></div>
+        <div class="expand-strip" id="exp-strip" onclick="toggleAbout()">
+          <div class="es-left"><div class="es-dot"></div><div class="es-lbl">WHAT IS IPNOTEC HOTSPOT? · READ MORE</div></div>
+          <div class="es-arr" id="es-arr">▸</div>
+        </div>
+        <div class="expand-body" id="exp-body">
+          <div class="expand-inner">
+            <div class="tline"><div class="t-prompt">›</div><div class="t-text"><strong>YOUR PHONE IS THE ROUTER.</strong> Create a verified IPNOTEC_ SSID. No external hardware.</div></div>
+            <div class="tline"><div class="t-prompt">›</div><div class="t-text">For <strong>rides · meetups · offices · events.</strong> Verified, text-only coordination.</div></div>
+            <div class="tline"><div class="t-prompt">›</div><div class="t-text"><strong>₹101 one-time.</strong> Lock your SSID permanently in the IPNOTEC Directory.</div></div>
+            <div class="tline"><div class="t-prompt">›</div><div class="t-text">Every session recorded. <strong>Summary emailed</strong> to you from 101@ipnotec.com. Cache cleared.</div></div>
+            <div class="tline"><div class="t-prompt">›</div><div class="t-text">No Gift? <strong>Someone can gift ₹101</strong> to you via QR. Collaboration over transaction.</div></div>
+          </div>
+        </div>
+        <div class="g24"></div>
+      </div>
+    </div>
+
+    <!-- ═══ SC-1 OTP ═══ -->
+    <div class="screen" id="sc-1">
+      <div class="pad">
+        <div class="g16"></div>
+        <div class="step-badge"><div class="badge-dot g"></div>STEP 1 OF 3 · VERIFY EMAIL</div>
+        <div class="screen-title">OTP Sent</div>
+        <div class="screen-sub" id="otp-to-lbl">Check your inbox</div>
+        <div class="otp-row">
+          <div class="otp-box" id="ob0">—</div><div class="otp-box" id="ob1">—</div><div class="otp-box" id="ob2">—</div>
+          <div class="otp-box" id="ob3">—</div><div class="otp-box" id="ob4">—</div><div class="otp-box" id="ob5">—</div>
+        </div>
+        <div style="font-family:var(--mono);font-size:.5rem;color:var(--text3);text-align:center;margin-bottom:20px;letter-spacing:.08em;">AUTO-DETECTING · DO NOT SHARE</div>
+        <div class="g16"></div>
+      </div>
+      <div class="btn-area">
+        <button class="btn btn-green" id="btn-otp-continue" disabled onclick="goTo('sc-2')">Verified · Continue →</button>
+      </div>
+    </div>
+
+    <!-- ═══ SC-2 SSID LOCK ═══ -->
+    <div class="screen" id="sc-2">
+      <div class="pad">
+        <div class="g16"></div>
+        <div class="step-badge"><div class="badge-dot g"></div>STEP 2 OF 3 · LOCK SSID</div>
+        <div class="screen-title">Lock Your SSID</div>
+        <div class="screen-sub">Choose your IPNOTEC Hotspot name. Checked against the IPNOTEC Directory. Alphanumeric + capitals + _ only.</div>
+        <div class="section-label">TYPE YOUR SSID NAME</div>
+        <div class="inp-wrap">
+          <div class="inp-pre" style="font-size:.8rem;font-weight:600;">IPNOTEC_</div>
+          <input class="inp-f" id="ssid-suffix" type="text" maxlength="16" placeholder="YOUR_NAME" autocomplete="off" autocapitalize="characters" spellcheck="false" oninput="onSSIDInput(this)">
+          <div class="inp-suf" id="ssid-count">0/16</div>
+        </div>
+        <div style="font-family:var(--mono);font-size:.5rem;color:var(--text3);margin-bottom:10px;line-height:1.5;">A–Z · 0–9 · _ · Max 16 · Full: <span id="ssid-hint-full" style="font-weight:500;color:var(--text);">IPNOTEC_</span></div>
+        <div class="dir-result" id="dir-result">
+          <div class="dir-ico" id="dir-ico">✕</div>
+          <div class="dir-txt"><div class="dir-main" id="dir-main">—</div><div class="dir-sub" id="dir-sub">—</div></div>
+        </div>
+        <button class="btn btn-outline" id="btn-check-ssid" disabled onclick="checkSSID()" style="margin-bottom:8px;">Check Availability in IPNOTEC Directory →</button>
+        <button class="btn btn-green" id="btn-bond-ssid" disabled onclick="goTo('sc-3')" style="display:none;">Lock SSID · Pay ₹101 →</button>
+        <div class="g16"></div>
+      </div>
+    </div>
+
+    <!-- ═══ SC-3 PAYMENT ═══ -->
+    <div class="screen" id="sc-3">
+      <!-- Processing overlay -->
+      <div class="proc-ov" id="proc-ov">
+        <div class="spinner"></div>
+        <div class="proc-lbl" id="proc-lbl">PROCESSING</div>
+        <div class="proc-sub" id="proc-sub">Establishing secure channel.</div>
+      </div>
+      <!-- Success overlay -->
+      <div class="succ-ov" id="succ-ov">
+        <div class="succ-check">✓</div>
+        <div class="succ-title">Payment Confirmed</div>
+        <div class="succ-amt">₹101</div>
+        <div class="receipt-card">
+          <div class="rc-row"><div class="rc-key">AMOUNT</div><div class="rc-val green">₹101.00</div></div>
+          <div class="rc-row"><div class="rc-key">SSID LOCKED</div><div class="rc-val green" id="rc-ssid">IPNOTEC_</div></div>
+          <div class="rc-row"><div class="rc-key">TXN ID</div><div class="rc-val green" id="txn-id">IPN—</div></div>
+          <div class="rc-row"><div class="rc-key">METHOD</div><div class="rc-val" id="rc-method">UPI</div></div>
+          <div class="rc-row"><div class="rc-key">STATUS</div><div class="rc-val green">SSID LOCKED ●</div></div>
+        </div>
+        <button class="btn btn-green" onclick="goTo('sc-4')">Verify My SSID →</button>
+      </div>
+      <!-- Payment content -->
+      <div class="pad">
+        <div class="g16"></div>
+        <div class="step-badge"><div class="badge-dot o"></div>STEP 3 OF 3 · PAY & LOCK</div>
+        <div class="screen-title">Pay ₹101</div>
+        <div class="screen-sub" style="color:var(--text3);">One-time payment. SSID permanently locked to your email.</div>
+        <div style="display:flex;align-items:center;gap:8px;background:var(--green-bg);border:1px solid var(--green-border);border-radius:var(--r);padding:10px 12px;margin-bottom:14px;">
+          <div style="font-family:var(--mono);font-size:.45rem;letter-spacing:.1em;color:var(--text3);">YOUR SSID</div>
+          <div style="font-family:var(--mono);font-size:.75rem;font-weight:600;color:var(--green);flex:1;" id="ctx-ssid">IPNOTEC_</div>
+          <div style="color:var(--green);">✓</div>
+        </div>
+        <div class="amount-card">
+          <div class="amount-lbl">IPNOTEC HOTSPOT · ONE-TIME SSID LOCK</div>
+          <div class="amount-main">₹101</div>
+          <div class="amount-cycle">One-time · Permanent SSID Bond</div>
+        </div>
+        <div class="section-label">PAYMENT METHOD</div>
+        <div class="upi-grid">
+          <div class="upi-tile sel" id="tile-upi" onclick="selPay('upi')"><div class="upi-tile-chk">✓</div><div class="upi-tile-ico">₹</div><div class="upi-tile-lbl">UPI<br>Direct</div></div>
+          <div class="upi-tile" id="tile-gift" onclick="selPay('gift')"><div class="upi-tile-chk">✓</div><div class="upi-tile-ico">🎁</div><div class="upi-tile-lbl">Gift ₹101<br>via QR</div></div>
+        </div>
+        <div class="gift-section" id="gift-section">
+          <div class="gift-lbl">GIFT ₹101 · COLLABORATION</div>
+          <div class="gift-note">Share this QR with someone who wants to gift you ₹101. When scanned, they pay directly to IPNOTEC.</div>
+          <div class="gift-qr">
+            <svg viewBox="0 0 21 21" width="108" height="108" xmlns="http://www.w3.org/2000/svg"><rect width="21" height="21" fill="white"/><g fill="black"><rect x="0" y="0" width="7" height="7"/><rect x="1" y="1" width="5" height="5" fill="white"/><rect x="2" y="2" width="3" height="3"/><rect x="14" y="0" width="7" height="7"/><rect x="15" y="1" width="5" height="5" fill="white"/><rect x="16" y="2" width="3" height="3"/><rect x="0" y="14" width="7" height="7"/><rect x="1" y="15" width="5" height="5" fill="white"/><rect x="2" y="16" width="3" height="3"/><rect x="8" y="2" width="2" height="1"/><rect x="11" y="2" width="1" height="2"/><rect x="9" y="4" width="2" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="11" y="6" width="2" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="2" y="8" width="3" height="1"/><rect x="6" y="8" width="2" height="1"/><rect x="9" y="8" width="1" height="2"/><rect x="11" y="8" width="3" height="1"/><rect x="15" y="8" width="2" height="1"/><rect x="8" y="14" width="2" height="2"/><rect x="11" y="14" width="1" height="1"/><rect x="16" y="14" width="1" height="2"/><rect x="9" y="16" width="2" height="1"/><rect x="15" y="16" width="1" height="2"/><rect x="8" y="18" width="1" height="2"/><rect x="10" y="18" width="2" height="2"/></g></svg>
+          </div>
+          <div class="gift-note">upi://pay?pa=ipnotec@ybl&am=101&tn=IPNOTEC_HOTSPOT</div>
+        </div>
+        <button class="btn btn-orange" id="btn-pay" onclick="startPayment()">Pay ₹101 Now →</button>
+        <div style="font-family:var(--mono);font-size:.45rem;color:var(--text3);text-align:center;margin-top:6px;">🔒 UPI Only · Secure · Instant</div>
+        <div class="g24"></div>
+      </div>
+    </div>
+
+    <!-- ═══ SC-4 VERIFY SSID ═══ -->
+    <div class="screen" id="sc-4">
+      <div class="pad">
+        <div class="g16"></div>
+        <div class="step-badge"><div class="badge-dot g"></div>SSID VERIFICATION</div>
+        <div class="screen-title">Verify SSID</div>
+        <div class="screen-sub">Go to <strong>Settings → Hotspot → SSID Name</strong>. Change it to your locked SSID. Then type it below to confirm.</div>
+        <div class="verify-box">
+          <div class="card-label">YOUR LOCKED SSID (MUST MATCH EXACTLY)</div>
+          <div class="verify-expected" id="verify-expected">IPNOTEC_</div>
+          <div class="card-label" style="margin-bottom:6px;">TYPE FROM PHONE SETTINGS</div>
+          <div class="verify-input-row" id="verify-input-row">
+            <input class="verify-inp" id="verify-inp" type="text" placeholder="Type exactly as set in phone" maxlength="32" autocomplete="off" autocapitalize="characters" spellcheck="false" oninput="onVerifyInput()">
+          </div>
+          <div class="verify-status" id="verify-status"></div>
+          <button class="btn" id="btn-verify" onclick="doVerify()">Verify Match →</button>
+        </div>
+        <div class="checklist" id="activation-checklist" style="display:none;">
+          <div class="check-item" id="ci-0"><div class="ci-box"><div class="ci-spinner"></div></div><div class="ci-text">Email verified · Identity confirmed</div><div class="ci-tick">✓</div></div>
+          <div class="check-item" id="ci-1"><div class="ci-box"><div class="ci-spinner"></div></div><div class="ci-text">₹101 paid · SSID locked</div><div class="ci-tick">✓</div></div>
+          <div class="check-item" id="ci-2"><div class="ci-box"><div class="ci-spinner"></div></div><div class="ci-text">SSID match confirmed</div><div class="ci-tick">✓</div></div>
+          <div class="check-item" id="ci-3"><div class="ci-box"><div class="ci-spinner"></div></div><div class="ci-text">VIBGYOR nodes assigned · Admin = Green</div><div class="ci-tick">✓</div></div>
+          <div class="check-item" id="ci-4"><div class="ci-box"><div class="ci-spinner"></div></div><div class="ci-text">Hotspot broadcast live</div><div class="ci-tick">✓</div></div>
+        </div>
+        <div class="g24"></div>
+      </div>
+    </div>
+
+    <!-- ═══ SC-5 LIVE SESSION ═══ -->
+    <div class="screen" id="sc-5">
+      <div class="live-hero">
+        <div class="live-badge-row"><div class="live-badge-dot"></div>LIVE · BROADCASTING</div>
+        <div class="broadcast-ring"><div class="broadcast-ico">📡</div></div>
+        <div class="live-ssid-name" id="live-ssid-name">IPNOTEC_</div>
+        <div class="live-sub">VERIFIED IPNOTEC HOTSPOT · SESSION ACTIVE</div>
+      </div>
+      <div class="live-stats">
+        <div class="ls-cell"><div class="ls-num" id="ls-timer">00:00</div><div class="ls-lbl">DURATION</div></div>
+        <div class="ls-cell"><div class="ls-num" id="ls-users">1</div><div class="ls-lbl">CONNECTED</div></div>
+        <div class="ls-cell"><div class="ls-num" id="ls-msgs">0</div><div class="ls-lbl">MESSAGES</div></div>
+      </div>
+      <div class="data-meter" id="data-meter">
+        <div class="dm-top"><div class="dm-lbl">SESSION DATA USED</div><div class="dm-val" id="dm-val">0.00 MB</div></div>
+        <div class="dm-bar"><div class="dm-fill" id="dm-fill" style="width:0%;"></div></div>
+        <div class="dm-speed"><span id="dm-dn">↓ 0 Mbps</span><span id="dm-up">↑ 0 Mbps</span></div>
+      </div>
+      <div class="ticker-row">
+        <div class="ticker-inner">
+          <span class="tick-item">● SSID LIVE</span><span class="tick-item">● IPNOTEC VERIFIED</span><span class="tick-item">● SESSION RECORDING</span><span class="tick-item">● DATA METERED</span><span class="tick-item">● WWW.IPNOTEC.COM</span><span class="tick-item">● 11 NODES MAX</span>
+          <span class="tick-item">● SSID LIVE</span><span class="tick-item">● IPNOTEC VERIFIED</span><span class="tick-item">● SESSION RECORDING</span><span class="tick-item">● DATA METERED</span><span class="tick-item">● WWW.IPNOTEC.COM</span><span class="tick-item">● 11 NODES MAX</span>
+        </div>
+      </div>
+      <div style="margin:12px 16px;">
+        <button class="btn btn-outline" id="btn-start-broadcast" onclick="resetToLive()" style="display:none;margin-bottom:8px;">▸ Start Broadcasting →</button>
+        <button class="btn" id="btn-admin-gate" onclick="openAdmin()">⬡ Enter Admin Panel</button>
+      </div>
+      <div class="g16"></div>
+    </div>
+
+    <!-- ═══ SC-6 HOME ═══ -->
+    <div class="screen" id="sc-6">
+      <div class="node-bar-row"><div class="nb-lbl">NODES</div><div class="nb-dots" id="nb-dots"></div><div class="nb-count" id="nb-count">1/11</div></div>
+      <div class="mini-stats">
+        <div class="mst"><div class="mst-num" id="ms-msgs">0</div><div class="mst-lbl">MESSAGES</div></div>
+        <div class="mst"><div class="mst-num" id="ms-data">0</div><div class="mst-lbl">MB USED</div></div>
+        <div class="mst"><div class="mst-num" id="ms-time">00:00</div><div class="mst-lbl">SESSION</div></div>
+      </div>
+      <div class="id-card">
+        <div class="id-header">
+          <div class="id-header-lbl">IPNOTEC CORP · VERIFIED HOTSPOT IDENTITY</div>
+          <div class="id-active-row"><div class="id-active-dot"></div><div class="id-active-txt">ACTIVE</div></div>
+        </div>
+        <div class="id-body">
+          <div class="id-ssid-lbl">REGISTERED SSID</div>
+          <div class="id-ssid-big" id="id-ssid">IPNOTEC_</div>
+          <div class="id-grid">
+            <div class="id-field"><div class="id-f-lbl">EMAIL</div><div class="id-f-val" id="id-email" style="font-size:.55rem;word-break:break-all;">—</div></div>
+            <div class="id-field"><div class="id-f-lbl">CREATED</div><div class="id-f-val" id="id-created">—</div></div>
+            <div class="id-field"><div class="id-f-lbl">LOCATION</div><div class="id-f-val">BENGALURU</div></div>
+            <div class="id-field"><div class="id-f-lbl">BOND</div><div class="id-f-val green">₹101 · PERMANENT</div></div>
+          </div>
+        </div>
+        <div class="id-footer">
+          <div class="id-f-cin">CIN: U63122KA2026OPC214615</div>
+          <div style="font-family:var(--mono);font-size:.35rem;color:var(--text3);" id="id-iid">IPN—</div>
+        </div>
+      </div>
+      <div style="padding:12px 16px;"><button class="btn" onclick="openAdmin()">⬡ Admin Panel</button></div>
+      <div class="g16"></div>
+    </div>
+
+    <!-- ═══ SC-7 SESSION SUMMARY ═══ -->
+    <div class="screen" id="sc-7">
+      <div class="pad">
+        <div class="g16"></div>
+        <div class="step-badge"><div class="badge-dot"></div>SESSION ENDED</div>
+        <div class="screen-title">Session Summary</div>
+        <div class="screen-sub">Your session has ended. Summary below.</div>
+      </div>
+      <div class="metal-strip" id="metal-strip"></div>
+      <div class="sum-card" id="summary-card">
+        <div class="sum-hdr"><div class="sum-hdr-lbl">IPNOTEC HOTSPOT · SESSION RECORD</div></div>
+        <div class="sum-row"><div class="sum-key">SSID</div><div class="sum-val green" id="sum-ssid">—</div></div>
+        <div class="sum-row"><div class="sum-key">DURATION</div><div class="sum-val" id="sum-dur">—</div></div>
+        <div class="sum-row"><div class="sum-key">CONNECTED USERS</div><div class="sum-val" id="sum-users">—</div></div>
+        <div class="sum-row"><div class="sum-key">MESSAGES</div><div class="sum-val" id="sum-msgs">—</div></div>
+        <div class="sum-row"><div class="sum-key">DATA USED</div><div class="sum-val orange" id="sum-data">—</div></div>
+        <div class="sum-row"><div class="sum-key">CITY</div><div class="sum-val">BENGALURU</div></div>
+        <div class="persona-bars" id="persona-bars"></div>
+        <div class="sum-text-box">
+          <div class="sum-text-lbl">SESSION SUMMARY</div>
+          <div class="sum-text-body" id="sum-text">—</div>
+        </div>
+      </div>
+      <div class="pad">
+        <div style="font-family:var(--mono);font-size:.5rem;color:var(--green);text-align:center;margin-bottom:10px;line-height:1.6;">
+          ✓ Sent to <strong id="sum-email-to">—</strong> from <strong>101@ipnotec.com</strong>
+        </div>
+        <button class="btn" onclick="goTo('sc-8')">View in Inbox →</button>
+        <div class="g16"></div>
+      </div>
+    </div>
+
+    <!-- ═══ SC-8 INBOX ═══ -->
+    <div class="screen" id="sc-8">
+      <div class="pad">
+        <div class="g12"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+          <div style="font-family:var(--mono);font-size:.65rem;font-weight:600;color:var(--text);">INBOX</div>
+          <div style="font-family:var(--mono);font-size:.45rem;color:var(--text3);" id="inbox-email-addr">—</div>
+        </div>
+        <div style="font-family:var(--mono);font-size:.4rem;color:var(--text3);letter-spacing:.08em;margin-bottom:10px;">FROM 101@IPNOTEC.COM · 10 SESSIONS</div>
+      </div>
+      <div id="signal-latest"></div>
+      <div class="pad" style="padding-top:6px;">
+        <div style="font-family:var(--mono);font-size:.4rem;color:var(--text3);letter-spacing:.1em;margin-bottom:6px;display:flex;align-items:center;gap:6px;">OLDER SESSIONS<div style="flex:1;height:1px;background:var(--border);"></div></div>
+      </div>
+      <div id="signal-log" style="border-top:1px solid var(--border);border-bottom:1px solid var(--border);"></div>
+      <div class="pad">
+        <div class="g12"></div>
+        <div style="font-family:var(--mono);font-size:.45rem;color:var(--green);text-align:center;margin-bottom:8px;">✓ Cache cleared · No session data on IPNOTEC servers</div>
+        <button class="btn" onclick="goToRestart()">Start New Session →</button>
+        <div class="g16"></div>
+      </div>
+    </div>
+
+    <!-- ═══ SC-9 DD DISPLAY (16:9) ═══ -->
+    <div class="screen" id="sc-9">
+      <div class="dsp-hdr">
+        <div class="dsp-brand">IPNOTEC</div>
+        <div class="dsp-center"><div class="dsp-live-dot"></div><div class="dsp-live-lbl">DD DISPLAY · LIVE</div></div>
+        <div class="dsp-r">
+          <div class="dsp-time" id="dsp-time">—</div>
+          <button class="btn-dd-exit" onclick="closeDD()">EXIT</button>
+        </div>
+      </div>
+      <div class="dsp-main">
+        <div class="dsp-panel">
+          <div class="dsp-panel-lbl" id="dd-panel-lbl">LIVE CHAT</div>
+          <div class="dd-msg-list" id="dd-msg-list"><div style="font-family:var(--mono);font-size:.5rem;color:#555;text-align:center;padding:10px;">Awaiting messages…</div></div>
+        </div>
+        <div class="dsp-panel right-panel">
+          <div class="dsp-panel-lbl">NODES</div>
+          <div class="dd-node-dots" id="dd-node-dots"></div>
+          <div style="font-family:var(--mono);font-size:.4rem;color:#666;margin-top:3px;" id="dd-node-count">1/11</div>
+          <div class="dd-ssid-wrap" style="margin-top:8px;">
+            <div class="dd-ssid-lbl">SSID</div>
+            <div class="dd-ssid-big" id="dd-ssid-name">IPNOTEC_</div>
+            <div class="dd-url">www.ipnotec.com</div>
+          </div>
+        </div>
+      </div>
+      <div class="dsp-ticker">
+        <div class="ticker-inner" style="color:rgba(255,255,255,.6);">
+          <span class="tick-item" style="color:rgba(255,255,255,.5);">● SSID LIVE</span><span class="tick-item" style="color:rgba(255,255,255,.5);">● IPNOTEC VERIFIED</span><span class="tick-item" style="color:rgba(255,255,255,.5);">● DD DISPLAY</span><span class="tick-item" style="color:rgba(255,255,255,.5);">● WWW.IPNOTEC.COM</span><span class="tick-item" style="color:rgba(255,255,255,.5);">● 11 NODES</span>
+          <span class="tick-item" style="color:rgba(255,255,255,.5);">● SSID LIVE</span><span class="tick-item" style="color:rgba(255,255,255,.5);">● IPNOTEC VERIFIED</span><span class="tick-item" style="color:rgba(255,255,255,.5);">● DD DISPLAY</span><span class="tick-item" style="color:rgba(255,255,255,.5);">● WWW.IPNOTEC.COM</span><span class="tick-item" style="color:rgba(255,255,255,.5);">● 11 NODES</span>
+        </div>
+      </div>
+      <div class="dsp-footer">
+        <div class="dsp-ft">IPNOTEC CORP · CIN: U63122KA2026OPC214615</div>
+        <div class="dsp-ft" id="dsp-ft-r">—</div>
+      </div>
+    </div>
+
+  </div><!-- main-area -->
+
+  <!-- BOTTOM NAV -->
+  <nav class="bot-nav" id="bot-nav">
+    <div class="ni on" id="ni-home" onclick="navTo('home')"><div class="ni-ico">⌂</div><div class="ni-lbl">HOME</div></div>
+    <div class="ni" id="ni-admin" onclick="navTo('admin')"><div class="ni-ico">⬡</div><div class="ni-lbl">ADMIN</div></div>
+    <div class="ni" id="ni-live" onclick="navTo('live')"><div class="ni-ico">📡</div><div class="ni-lbl">LIVE</div></div>
+    <div class="ni" id="ni-dd" onclick="navTo('dd')"><div class="ni-ico">📺</div><div class="ni-lbl">DD</div></div>
+  </nav>
+
+  <div class="cin-footer">POWERED BY IPNOTEC CORP · CIN: U63122KA2026OPC214615</div>
+</div><!-- .shell -->
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   IPNOTEC HOTSPOT · STD MODE SPA ENGINE
+   All logic preserved from original emulation
+   © IPNOTEC CORP · Bengaluru · 2026
+═══════════════════════════════════════════════════════ */
+
+/* ── AUDIO ── */
+let AC = null;
+function gac(){if(!AC) AC=new(window.AudioContext||window.webkitAudioContext)(); return AC;}
+function beep(f,d,t='sine',g=.07,dl=0){try{const a=gac(),o=a.createOscillator(),gn=a.createGain();o.type=t;o.frequency.setValueAtTime(f,a.currentTime+dl);gn.gain.setValueAtTime(0,a.currentTime+dl);gn.gain.linearRampToValueAtTime(g,a.currentTime+dl+.01);gn.gain.exponentialRampToValueAtTime(.001,a.currentTime+dl+d);o.connect(gn);gn.connect(a.destination);o.start(a.currentTime+dl);o.stop(a.currentTime+dl+d+.02);}catch(e){}}
+const SND = {
+  click(){beep(600,.06,'sine',.04);},
+  otp(){[440,550,660].forEach((f,i)=>beep(f,.12,'sine',.07,i*.1));},
+  live(){[220,330,440,550,660,880].forEach((f,i)=>beep(f,.5+i*.08,'sine',.07,i*.14));},
+  ping(){beep(880,.07,'sine',.05);},
+  send(){beep(660,.05,'sine',.04);},
+  payOk(){beep(440,.2,'sine',.08);beep(660,.3,'sine',.1,.22);},
+  disc(){[660,550,440,330].forEach((f,i)=>beep(f,.12,'sine',.06,i*.08));},
+  beep(){beep(700,.04,'sine',.05);},
+  arch(){[330,440,550].forEach((f,i)=>beep(f,.16,'sine',.07,i*.1));},
+  error(){beep(220,.15,'sawtooth',.06);beep(180,.2,'sawtooth',.06,.15);},
+  taken(){beep(300,.1,'square',.05);beep(200,.15,'square',.05,.12);},
+};
+
+/* ── COLOUR PALETTE ── */
+const COLORS = [
+  {id:'G',hex:'#1a6b3a',name:'GREEN',admin:true},
+  {id:'V',hex:'#7c3aed',name:'VIOLET'},
+  {id:'I',hex:'#4338ca',name:'INDIGO'},
+  {id:'B',hex:'#0284c7',name:'CYAN'},
+  {id:'Y',hex:'#d97706',name:'YELLOW'},
+  {id:'O',hex:'#c45000',name:'ORANGE'},
+  {id:'R',hex:'#b83232',name:'RED'},
+  {id:'W',hex:'#6b7280',name:'WHITE'},
+  {id:'GR',hex:'#9ca3af',name:'GREY'},
+  {id:'RG',hex:'#a16207',name:'ROSE GOLD'},
+  {id:'TR',hex:'#0d9488',name:'TREND'},
+];
+
+/* ── DEMO DATA ── */
+const DEMO_NODES = [
+  {name:'HARI',device:'iPhone 15 Pro',colorIdx:1},
+  {name:'PRIYA',device:'Samsung S24+',colorIdx:9},
+  {name:'RAJAN',device:'OnePlus 12R',colorIdx:3},
+  {name:'ANKIT',device:'Pixel 8 Pro',colorIdx:4},
+  {name:'DEEPA',device:'iPhone 14',colorIdx:5},
+  {name:'KIRAN',device:'Realme GT',colorIdx:6},
+  {name:'MEERA',device:'Vivo X100',colorIdx:7},
+  {name:'SUNIL',device:'Samsung A54',colorIdx:8},
+  {name:'NEHA',device:'iQOO Neo 9',colorIdx:2},
+  {name:'VIKRAM',device:'Moto Edge 50',colorIdx:10},
+];
+const DEMO_INTROS = ['HARI connected. Violet node. Ready.','Priya online. Rose Gold. Coordinating.','Rajan here. Cyan node. All synced.','Ankit joined. Yellow node. Standing by.','Deepa connected. Orange. Let\'s go.','Kiran online. Red node. Locked in.','Meera joined. White node. Ready.','Sunil here. Grey node. Monitoring.','Neha connected. Indigo node. Synced.','Vikram online. TREND node. Cycling.'];
+const MSG_POOL = [
+  {ni:1,txt:'Signal strong. IPNOTEC Hub verified on this route.'},
+  {ni:2,txt:'Fuel stop at Channapatna locked. Depart 06:00.'},
+  {ni:3,txt:'Cyan node confirmed. Coordinates received.'},
+  {ni:0,txt:'All riders on Hub. Text only — zero noise.'},
+  {ni:4,txt:'Yellow checking in. Weather clear for the ride.'},
+  {ni:5,txt:'Orange node live. Tracking everyone on map.'},
+  {ni:6,txt:'Red alert — traffic jam on outer ring road.'},
+  {ni:7,txt:'White node here. Taking notes for the group.'},
+  {ni:8,txt:'Grey monitoring data usage. We are at 45 MB.'},
+  {ni:9,txt:'Indigo synced. All 11 nodes operational now.'},
+  {ni:10,txt:'TREND node cycling. Network feels alive.'},
+  {ni:1,txt:'This replaces 3 WhatsApp groups. Clean signal.'},
+  {ni:2,txt:'Every session metered. Data accountable.'},
+  {ni:3,txt:'IPNOTEC mode on DD looks incredible.'},
+  {ni:0,txt:'Signal over noise. Always.'},
+  {ni:4,txt:'Admin always GREEN. Captain always visible.'},
+  {ni:5,txt:'₹101 one-time. Permanent identity. Smart.'},
+  {ni:6,txt:'11 VIBGYOR nodes. Full spectrum network.'},
+  {ni:7,txt:'Session recording active. Nothing lost.'},
+  {ni:8,txt:'Grey node says: data is the new fuel.'},
+  {ni:9,txt:'Indigo to admin: ETA 15 mins to checkpoint.'},
+  {ni:10,txt:'TREND node says: this is the future of WiFi.'},
+  {ni:0,txt:'All 11 nodes confirmed. Full house.'},
+  {ni:1,txt:'Violet to Red: take the next left at the fork.'},
+  {ni:3,txt:'Cyan backup route confirmed. Sharing now.'},
+  {ni:5,txt:'Orange says: DD Display on big screen is cinematic.'},
+  {ni:7,txt:'White documenting: 11 users, 26+ messages, growing.'},
+  {ni:2,txt:'Rose Gold VIP confirmed. Premium signal.'},
+  {ni:4,txt:'Yellow says: best ₹101 I ever spent.'},
+  {ni:6,txt:'Red node: no attachments, no viruses. Pure text.'},
+];
+
+/* ── STATE ── */
+const S = {
+  email:'', ssid:'', ssidRaw:'', payMethod:'upi',
+  nodes:[], msgs:[], msgId:0,
+  roomStart:null, sessionTimerSec:0, sessionDataMB:0,
+  ipnModeChat:false, ipnModeDD:false,
+  drainTimer:null, autoTimer:null, sessionTimer:null,
+  autoSpeed:3500, currentScreen:'sc-0', prevScreen:'sc-0',
+  ssidCheckCount:0, verifyAttempt:0, iid:'', lastSummary:null,
+};
+
+/* ── DATE/TIME ── */
+function updateDT(){
+  const n=new Date(),D=['SUN','MON','TUE','WED','THU','FRI','SAT'],M=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  document.getElementById('sb-day').textContent=D[n.getDay()]+' '+String(n.getDate()).padStart(2,'0')+' '+M[n.getMonth()];
+  const h=n.getHours()%12||12,mm=String(n.getMinutes()).padStart(2,'0'),ap=n.getHours()>=12?'PM':'AM';
+  const ts=String(h).padStart(2,'0')+':'+mm+' '+ap;
+  document.getElementById('sb-time').textContent=ts;
+  const dt=document.getElementById('dsp-time');if(dt)dt.textContent=ts;
+  const ft=document.getElementById('dsp-ft-r');if(ft)ft.textContent=ts+' IST';
+}
+function nowTime(){const n=new Date(),h=n.getHours()%12||12,m=String(n.getMinutes()).padStart(2,'0');return String(h).padStart(2,'0')+':'+m+(n.getHours()>=12?' PM':' AM');}
+function nowDate(){const n=new Date(),M=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];return String(n.getDate()).padStart(2,'0')+' '+M[n.getMonth()]+' '+n.getFullYear();}
+function nowISO(){const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');}
+function fmtSec(s){const m=Math.floor(s/60),ss=s%60;return String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0');}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+/* ── SCREEN ROUTER ── */
+function goTo(id){
+  SND.click();
+  const prev=document.getElementById(S.currentScreen);if(prev)prev.classList.remove('active');
+  S.prevScreen=S.currentScreen; S.currentScreen=id;
+  const next=document.getElementById(id);if(next)next.classList.add('active');
+  updateChrome(id);
+  if(id==='sc-3'){document.getElementById('ctx-ssid').textContent=S.ssid;}
+  if(id==='sc-4'){document.getElementById('verify-expected').textContent=S.ssid;}
+}
+function goBack(){goTo(S.prevScreen);}
+
+function updateChrome(id){
+  const pb=document.getElementById('progress-bar'),step=document.getElementById('sb-step'),back=document.getElementById('sb-back-btn'),nav=document.getElementById('bot-nav'),live=document.getElementById('sb-live-row');
+  pb.style.display='none'; step.textContent=''; back.style.display='none'; nav.classList.remove('vis'); live.classList.remove('vis');
+  const sdg=document.getElementById('sdot-g'),sp1=document.getElementById('sp-txt-1'),sp2=document.getElementById('sp-txt-2');
+  if(id==='sc-1'){pb.style.display='flex';setP('active','','');step.textContent='1/3';back.style.display='block';}
+  else if(id==='sc-2'){pb.style.display='flex';setP('done','active','');step.textContent='2/3';back.style.display='block';}
+  else if(id==='sc-3'){pb.style.display='flex';setP('done','done','active');step.textContent='3/3';back.style.display='block';}
+  else if(id==='sc-4'){pb.style.display='flex';setP('done','done','active');step.textContent='VERIFY';}
+  if(['sc-5','sc-6','sc-7','sc-8','sc-9'].includes(id)){
+    live.classList.add('vis'); nav.classList.add('vis');
+    sdg.classList.add('live'); sp1.textContent='Hotspot · Live'; sp1.classList.add('live'); sp2.textContent='Data · Active';
+    pb.style.display='flex'; setP('done','done','done');
+  }
+  ['home','admin','live','dd'].forEach(k=>document.getElementById('ni-'+k)?.classList.remove('on'));
+  if(id==='sc-6')document.getElementById('ni-home').classList.add('on');
+  if(id==='sc-5')document.getElementById('ni-live').classList.add('on');
+  if(id==='sc-9')document.getElementById('ni-dd').classList.add('on');
+}
+function setP(a,b,c){['pg0','pg1','pg2'].forEach((id,i)=>{const v=[a,b,c][i];document.getElementById(id).className='prog-seg'+(v==='done'?' done':v==='active'?' active':'');});}
+
+function navTo(tab){
+  SND.click();
+  if(tab==='home')goTo('sc-6');
+  if(tab==='admin')openAdmin();
+  if(tab==='live')goTo('sc-5');
+  if(tab==='dd')goDD();
+}
+
+/* ── SC-0 ── */
+function onEmailInput(el){S.email=el.value.trim();document.getElementById('btn-send-otp').disabled=!S.email.includes('@')||!S.email.includes('.');}
+function toggleAbout(){document.getElementById('exp-strip').classList.toggle('open');document.getElementById('exp-body').classList.toggle('open');}
+
+/* ── SC-1 OTP ── */
+function startOTP(){
+  SND.click();
+  document.getElementById('otp-to-lbl').textContent='OTP sent to '+S.email;
+  S.iid='IPN-'+Math.random().toString(36).slice(2,10).toUpperCase();
+  goTo('sc-1');
+  const digits=[4,7,2,9,1,6];
+  digits.forEach((d,i)=>{
+    setTimeout(()=>{
+      const box=document.getElementById('ob'+i); box.classList.add('lit'); box.textContent='·';
+      setTimeout(()=>{box.innerHTML='<span class="digit-in">'+d+'</span>'; box.classList.remove('lit'); box.classList.add('done');
+        if(i===5){SND.otp();document.getElementById('btn-otp-continue').disabled=false;}
+      },220);
+    },320+i*320);
+  });
+}
+
+/* ── SC-2 SSID ── */
+function onSSIDInput(el){
+  let v=el.value.toUpperCase().replace(/[^A-Z0-9_]/g,''); el.value=v; S.ssidRaw=v; S.ssid='IPNOTEC_'+v;
+  document.getElementById('ssid-count').textContent=v.length+'/16';
+  document.getElementById('ssid-hint-full').textContent='IPNOTEC_'+(v||'');
+  document.getElementById('btn-check-ssid').disabled=v.length<2;
+  const dr=document.getElementById('dir-result'); dr.className='dir-result'; dr.style.display='none';
+  document.getElementById('btn-bond-ssid').style.display='none';
+  document.getElementById('btn-check-ssid').style.display='';
+}
+function checkSSID(){
+  SND.click(); S.ssidCheckCount++;
+  const dr=document.getElementById('dir-result');
+  if(S.ssidCheckCount===1){
+    SND.taken();
+    dr.className='dir-result taken'; dr.style.display='flex';
+    document.getElementById('dir-ico').textContent='✕';
+    document.getElementById('dir-main').textContent='ALREADY TAKEN';
+    document.getElementById('dir-sub').textContent='IPNOTEC_'+S.ssidRaw+' is registered in the IPNOTEC Directory. Try a different name.';
+    showToast('✕ SSID already taken — try again');
+  } else {
+    SND.payOk();
+    dr.className='dir-result avail'; dr.style.display='flex';
+    document.getElementById('dir-ico').textContent='✓';
+    document.getElementById('dir-main').textContent='AVAILABLE ✓';
+    document.getElementById('dir-sub').textContent='IPNOTEC_'+S.ssidRaw+' is available. Lock it now for ₹101.';
+    document.getElementById('btn-check-ssid').style.display='none';
+    document.getElementById('btn-bond-ssid').style.display=''; document.getElementById('btn-bond-ssid').disabled=false;
+    showToast('✓ SSID available — proceed to payment');
+  }
+}
+
+/* ── SC-3 PAYMENT ── */
+function selPay(m){
+  S.payMethod=m; ['upi','gift'].forEach(x=>document.getElementById('tile-'+x).classList.toggle('sel',x===m));
+  document.getElementById('gift-section').classList.toggle('vis',m==='gift');
+  document.getElementById('btn-pay').textContent=m==='gift'?'Confirm Gift Received →':'Pay ₹101 Now →';
+}
+function startPayment(){
+  SND.click(); document.getElementById('ctx-ssid').textContent=S.ssid; document.getElementById('rc-ssid').textContent=S.ssid;
+  document.getElementById('btn-pay').disabled=true;
+  setTimeout(()=>{
+    document.getElementById('proc-ov').classList.add('vis');
+    const steps=[{l:'CONNECTING',s:'Secure channel…'},{l:'AUTHORISING',s:'Verifying credentials…'},{l:'PROCESSING',s:'Debiting ₹101…'},{l:'CONFIRMING',s:'Issuing bond…'}];
+    steps.forEach((st,i)=>setTimeout(()=>{document.getElementById('proc-lbl').textContent=st.l;document.getElementById('proc-sub').textContent=st.s;},i*700));
+    setTimeout(()=>{
+      document.getElementById('proc-ov').classList.remove('vis'); document.getElementById('succ-ov').classList.add('vis');
+      document.getElementById('txn-id').textContent='IPN-'+Math.random().toString(36).slice(2,10).toUpperCase();
+      document.getElementById('rc-method').textContent=S.payMethod==='gift'?'GIFT QR':'UPI DIRECT';
+      SND.payOk(); showToast('✓ ₹101 paid · SSID locked');
+    },3200);
+  },200);
+}
+
+/* ── SC-4 VERIFY ── */
+function onVerifyInput(){const v=document.getElementById('verify-inp').value.toUpperCase();document.getElementById('verify-inp').value=v;}
+function doVerify(){
+  const inp=document.getElementById('verify-inp').value.trim().toUpperCase();
+  const expected=S.ssid; S.verifyAttempt++;
+  if(S.verifyAttempt===1){
+    SND.error();
+    document.getElementById('verify-input-row').classList.add('error');
+    setTimeout(()=>document.getElementById('verify-input-row').classList.remove('error'),600);
+    const shown=inp||expected.slice(0,-1)+'Z';
+    document.getElementById('verify-status').className='verify-status err';
+    document.getElementById('verify-status').innerHTML='✕ Mismatch — You typed: <strong>'+esc(shown)+'</strong><br>Expected: <strong>'+esc(expected)+'</strong><br>Check spelling. Must match exactly.';
+    showToast('✕ SSID mismatch — check spelling');
+    document.getElementById('verify-inp').value=''; return;
+  }
+  if(inp===expected){
+    SND.payOk();
+    document.getElementById('verify-input-row').classList.add('success');
+    document.getElementById('verify-status').className='verify-status ok';
+    document.getElementById('verify-status').textContent='✓ SSID verified — exact match confirmed';
+    document.getElementById('btn-verify').disabled=true;
+    showToast('✓ SSID match confirmed');
+    setTimeout(()=>{document.getElementById('activation-checklist').style.display='';runActivation();},600);
+  } else {
+    SND.error();
+    document.getElementById('verify-input-row').classList.add('error');
+    setTimeout(()=>document.getElementById('verify-input-row').classList.remove('error'),600);
+    document.getElementById('verify-status').className='verify-status err';
+    document.getElementById('verify-status').innerHTML='✕ Still wrong — You typed: <strong>'+esc(inp)+'</strong><br>Must be exactly: <strong>'+esc(expected)+'</strong>';
+    showToast('✕ Does not match — try again');
+  }
+}
+function runActivation(){
+  let delay=0;
+  [0,1,2,3,4].forEach((i)=>{
+    const dur=400+Math.random()*200;
+    setTimeout(()=>{document.getElementById('ci-'+i).classList.add('running');document.getElementById('ci-'+i).style.opacity='.6';},delay);
+    setTimeout(()=>{document.getElementById('ci-'+i).classList.remove('running');document.getElementById('ci-'+i).classList.add('done');SND.beep();},delay+dur);
+    delay+=dur+80;
+  });
+  setTimeout(()=>goLive(),delay+600);
+}
+
+/* ── GO LIVE ── */
+function goLive(){
+  SND.live();
+  ['live-ssid-name','dd-ssid-name','id-ssid'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=S.ssid;});
+  const adn=document.getElementById('adm-ssid-sub');if(adn)adn.textContent=S.ssid+' · Permanent';
+  document.getElementById('id-email').textContent=S.email;
+  document.getElementById('id-created').textContent=nowDate();
+  document.getElementById('id-iid').textContent=S.iid;
+  document.getElementById('sum-email-to').textContent=S.email;
+  document.getElementById('inbox-email-addr').textContent=S.email;
+  S.roomStart=new Date(); S.sessionTimerSec=0; S.sessionDataMB=0;
+  goTo('sc-5');
+  initNodes(); startSessionTimer(); startDrain(); startAuto();
+  setTimeout(()=>goTo('sc-6'),1200);
+}
+
+/* ── SESSION TIMER ── */
+function startSessionTimer(){
+  if(S.sessionTimer)clearInterval(S.sessionTimer);
+  S.sessionTimer=setInterval(()=>{
+    S.sessionTimerSec++;
+    const f=fmtSec(S.sessionTimerSec);
+    document.getElementById('ls-timer').textContent=f;
+    document.getElementById('ms-time').textContent=f;
+  },1000);
+}
+
+/* ── NODES ── */
+function initNodes(){
+  S.nodes=[]; S.msgs=[]; S.msgId=0;
+  S.nodes.push({colorIdx:0,name:'YOU',device:'THIS PHONE',joined:nowTime(),msgs:0});
+  renderAll();
+  DEMO_NODES.forEach((d,i)=>{
+    setTimeout(()=>{
+      if(S.nodes.length>=11)return;
+      S.nodes.push({colorIdx:d.colorIdx,name:d.name,device:d.device,joined:nowTime(),msgs:0});
+      renderAll(); SND.ping(); showToast(d.name+' joined · '+COLORS[d.colorIdx].name);
+      setTimeout(()=>pushMsg(S.nodes.length-1,DEMO_INTROS[i]),500);
+    },2000+i*2200);
+  });
+}
+function renderAll(){renderNodeBars();renderNodeGrid();renderDDNodes();updateHome();}
+
+function renderNodeBars(){
+  const dots=document.getElementById('nb-dots');if(!dots)return;dots.innerHTML='';
+  for(let i=0;i<11;i++){
+    const d=document.createElement('div'); d.className='nbd';
+    if(S.nodes[i]){const c=COLORS[S.nodes[i].colorIdx];d.classList.add('lit');d.style.background=c.hex;d.style.boxShadow='none';}
+    dots.appendChild(d);
+  }
+  document.getElementById('nb-count').textContent=S.nodes.length+'/11';
+  document.getElementById('node-count').textContent=S.nodes.length;
+}
+function renderNodeGrid(){
+  const grid=document.getElementById('node-grid');if(!grid)return;grid.innerHTML='';
+  for(let i=0;i<11;i++){
+    const n=S.nodes[i],c=n?COLORS[n.colorIdx]:null;
+    const dot=document.createElement('div');dot.className='ndot';
+    if(n){dot.onclick=()=>showNodeModal(i);dot.innerHTML='<div class="nd-sq" style="background:'+c.hex+';"></div><div class="nd-lbl" style="color:'+c.hex+';">'+c.id+'</div>';}
+    else dot.innerHTML='<div class="nd-sq" style="background:var(--border);opacity:.4;"></div><div class="nd-lbl" style="color:var(--border2);">—</div>';
+    grid.appendChild(dot);
+  }
+}
+function renderDDNodes(){
+  const dots=document.getElementById('dd-node-dots');if(!dots)return;dots.innerHTML='';
+  for(let i=0;i<11;i++){
+    const d=document.createElement('div');d.className='nd-dd';
+    const n=S.nodes[i];if(n){d.style.background=COLORS[n.colorIdx].hex;}else{d.style.background='#222';d.style.opacity='.3';}
+    dots.appendChild(d);
+  }
+  document.getElementById('dd-node-count').textContent=S.nodes.length+'/11';
+}
+function showNodeModal(i){
+  const n=S.nodes[i];if(!n)return;const c=COLORS[n.colorIdx];
+  document.getElementById('nm-title').style.color=c.hex;
+  document.getElementById('nm-title').textContent='⬡ '+n.name+' · '+c.name;
+  document.getElementById('nm-dev').textContent=n.device;
+  document.getElementById('nm-joined').textContent=n.joined;
+  document.getElementById('nm-msgs').textContent=n.msgs;
+  document.getElementById('node-modal').classList.add('up');
+}
+function closeNodeModal(){document.getElementById('node-modal').classList.remove('up');}
+
+/* ── DATA DRAIN ── */
+function startDrain(){
+  if(S.drainTimer)clearInterval(S.drainTimer);
+  S.drainTimer=setInterval(()=>{
+    S.sessionDataMB+=Math.random()*1.5+0.3;
+    const pct=Math.min((S.sessionDataMB/2000)*100,100);
+    const f=document.getElementById('dm-fill');if(f){f.style.width=pct+'%';f.className='dm-fill'+(pct>80?' crit':pct>50?' warn':'');}
+    const dv=document.getElementById('dm-val');if(dv)dv.textContent=S.sessionDataMB.toFixed(2)+' MB';
+    document.getElementById('dm-dn').textContent='↓ '+(5+Math.random()*17).toFixed(1)+' Mbps';
+    document.getElementById('dm-up').textContent='↑ '+(0.5+Math.random()*3.5).toFixed(1)+' Mbps';
+    const af=document.getElementById('adm-dm-fill');if(af)af.style.width=pct+'%';
+    const av=document.getElementById('adm-dm-val');if(av)av.textContent=S.sessionDataMB.toFixed(2)+' MB';
+    document.getElementById('adm-dm-dn').textContent='↓ '+(5+Math.random()*17).toFixed(1)+' Mbps';
+    document.getElementById('adm-dm-up').textContent='↑ '+(0.5+Math.random()*3.5).toFixed(1)+' Mbps';
+    document.getElementById('ms-data').textContent=S.sessionDataMB.toFixed(0);
+    document.getElementById('ls-users').textContent=S.nodes.length;
+    document.getElementById('ls-msgs').textContent=S.msgs.length;
+  },3000);
+}
+
+/* ── AUTO MESSAGES ── */
+function startAuto(){
+  if(S.autoTimer)clearInterval(S.autoTimer);
+  S.autoTimer=setInterval(()=>{
+    if(S.nodes.length<2)return;
+    const ri=Math.floor(Math.random()*MSG_POOL.length);
+    const m=MSG_POOL[ri];
+    const ni=m.ni<S.nodes.length?m.ni:Math.floor(Math.random()*(S.nodes.length-1))+1;
+    pushMsg(ni,m.txt);
+  },S.autoSpeed);
+}
+
+/* ── CHAT ── */
+function pushMsg(ni,txt){
+  if(!S.nodes[ni])return; S.nodes[ni].msgs++;
+  S.msgs.push({id:S.msgId++,ni,name:S.nodes[ni].name,col:COLORS[S.nodes[ni].colorIdx],txt,t:nowTime()});
+  if(S.msgs.length>100)S.msgs.shift();
+  if(ni!==0)SND.ping();
+  renderChat(); updateHome(); if(S.currentScreen==='sc-9')renderDD();
+}
+function sendMsg(){const inp=document.getElementById('ci-in'),txt=inp.value.trim();if(!txt)return;inp.value='';pushMsg(0,txt);SND.send();}
+
+function renderChat(){
+  const log=document.getElementById('chat-log');if(!log)return;
+  const msgs=S.msgs.slice(-50);
+  if(!msgs.length){log.innerHTML='<div style="text-align:center;padding:16px;font-family:var(--mono);font-size:.6rem;color:var(--text3);">Room open · Waiting</div>';return;}
+  log.innerHTML='';
+  msgs.forEach((m,idx)=>{
+    const div=document.createElement('div');
+    if(S.ipnModeChat){
+      const isOdd=idx%2===1;
+      const nameCol=isOdd?'var(--text)':m.col.hex;
+      const msgCol=isOdd?m.col.hex:'var(--text2)';
+      const bg=isOdd?'rgba(0,0,0,.02)':'transparent';
+      div.className='cmsg';
+      div.style.cssText='background:'+bg+';border-left:3px solid '+m.col.hex+';';
+      div.innerHTML='<div class="cmt">'+m.t+'</div><div class="cmsq" style="background:'+m.col.hex+';"></div><div class="cmid" style="color:'+nameCol+';">'+esc(m.name)+'</div><div style="font-size:.38rem;color:'+m.col.hex+';flex-shrink:0;padding:0 3px;opacity:.7;">'+m.col.name+'</div><div class="cmtxt" style="color:'+msgCol+';">'+esc(m.txt)+'</div>';
+    } else {
+      div.className='cmsg';
+      div.innerHTML='<div class="cmt">'+m.t+'</div><div class="cmsq" style="background:'+m.col.hex+';"></div><div class="cmid" style="color:'+m.col.hex+';">'+esc(m.name)+'</div><div class="cmarr">›</div><div class="cmtxt">'+esc(m.txt)+'</div>';
+    }
+    log.appendChild(div);
+  });
+  log.scrollTop=log.scrollHeight;
+}
+
+function toggleIPNMode(){
+  S.ipnModeChat=!S.ipnModeChat;
+  const btn=document.getElementById('chat-toggle-btn');
+  btn.classList.toggle('on',S.ipnModeChat);
+  btn.textContent=S.ipnModeChat?'⬡ MODE ON':'⬡ IPNOTEC MODE';
+  if(S.autoTimer)clearInterval(S.autoTimer); S.autoSpeed=S.ipnModeChat?1800:3500; startAuto();
+  renderChat(); showToast(S.ipnModeChat?'⬡ IPNOTEC mode on':'⬡ Standard mode');
+}
+
+/* ── HOME ── */
+function updateHome(){
+  document.getElementById('ms-msgs').textContent=S.msgs.length;
+  document.getElementById('ls-users').textContent=S.nodes.length;
+  document.getElementById('ls-msgs').textContent=S.msgs.length;
+}
+
+/* ── DD DISPLAY ── */
+function goDD(){closeAdmin();goTo('sc-9');S.autoSpeed=Math.min(S.autoSpeed,2000);startAuto();renderDD();}
+function closeDD(){goTo('sc-6');}
+function renderDD(){
+  const list=document.getElementById('dd-msg-list');if(!list)return;
+  const msgs=S.msgs.slice(-7);
+  if(!msgs.length){list.innerHTML='<div style="font-family:var(--mono);font-size:.5rem;color:#555;text-align:center;padding:8px;">Awaiting messages…</div>';return;}
+  list.innerHTML='';
+  msgs.forEach((m,idx)=>{
+    const div=document.createElement('div');div.className='dd-msg';
+    if(S.ipnModeDD){
+      const isOdd=idx%2===1;
+      const nameCol=isOdd?'#fff':m.col.hex;
+      const msgCol=isOdd?m.col.hex:'#ccc';
+      div.style.cssText='border-left:3px solid '+m.col.hex+';background:rgba(255,255,255,.03);padding:4px 6px;';
+      div.innerHTML='<div class="dd-sq" style="background:'+m.col.hex+';"></div><div class="dd-id" style="color:'+nameCol+';">'+esc(m.name)+'</div><div style="font-size:.35rem;color:'+m.col.hex+';opacity:.7;flex-shrink:0;">'+m.col.name+'</div><div class="dd-txt" style="color:'+msgCol+';">'+esc(m.txt)+'</div><div class="dd-ts">'+m.t+'</div>';
+    } else {
+      div.innerHTML='<div class="dd-sq" style="background:'+m.col.hex+';"></div><div class="dd-id" style="color:'+m.col.hex+';">'+esc(m.name)+'</div><div class="cmarr" style="color:#666;">›</div><div class="dd-txt" style="color:#888;">'+esc(m.txt)+'</div><div class="dd-ts">'+m.t+'</div>';
+    }
+    list.appendChild(div);
+  });
+}
+
+/* ── ADMIN ── */
+function openAdmin(){document.getElementById('adm-sheet').classList.add('up');document.getElementById('adm-dim').classList.add('on');}
+function closeAdmin(){document.getElementById('adm-sheet').classList.remove('up');document.getElementById('adm-dim').classList.remove('on');}
+
+/* ── END SESSION ── */
+function askEnd(){
+  document.getElementById('m-users').textContent=S.nodes.length+' user'+(S.nodes.length>1?'s':'');
+  document.getElementById('m-email-show').textContent=S.email;
+  document.getElementById('mod-end').classList.add('open');
+}
+function doEndSession(){
+  document.getElementById('mod-end').classList.remove('open'); closeAdmin();
+  SND.disc(); stopTimers(); runEndSequence();
+}
+function stopTimers(){
+  if(S.autoTimer){clearInterval(S.autoTimer);S.autoTimer=null;}
+  if(S.drainTimer){clearInterval(S.drainTimer);S.drainTimer=null;}
+  if(S.sessionTimer){clearInterval(S.sessionTimer);S.sessionTimer=null;}
+}
+function runEndSequence(){
+  const ov=document.getElementById('tape-ov');ov.classList.add('open');
+  const pf=document.getElementById('tape-fill');pf.style.width='0';
+  let prog=0;const pt=setInterval(()=>{prog+=2;pf.style.width=Math.min(prog,100)+'%';if(prog>=100)clearInterval(pt);},65);
+  const lbls=['Encrypting session data…','Generating summary…','Preparing email…','Sending to 101@ipnotec.com…','Clearing cache…'];
+  ['tl0','tl1','tl2','tl3','tl4'].forEach((id,i)=>{
+    const el=document.getElementById(id);el.classList.remove('show');
+    setTimeout(()=>{el.classList.add('show');SND.beep();document.getElementById('tape-lbl').textContent=lbls[i];},300+i*500);
+  });
+  setTimeout(()=>{ov.classList.remove('open');SND.arch();buildSummary();goTo('sc-7');showToast('Session ended · Summary sent to '+S.email);},3600);
+}
+
+function buildSummary(){
+  document.getElementById('sum-ssid').textContent=S.ssid;
+  document.getElementById('sum-dur').textContent=fmtSec(S.sessionTimerSec);
+  document.getElementById('sum-users').textContent=S.nodes.length;
+  document.getElementById('sum-msgs').textContent=S.msgs.length;
+  document.getElementById('sum-data').textContent=S.sessionDataMB.toFixed(2)+' MB';
+  const sorted=[...S.nodes].sort((a,b)=>b.msgs-a.msgs);
+  const total=Math.max(S.msgs.length,1);
+  // Persona bars
+  const pb=document.getElementById('persona-bars');pb.innerHTML='';
+  sorted.forEach(n=>{
+    const pct=Math.round((n.msgs/total)*100);const c=COLORS[n.colorIdx];
+    const row=document.createElement('div');row.className='pbar';
+    row.innerHTML='<div class="pb-name" style="color:'+c.hex+';">'+n.name+'</div><div class="pb-track"><div class="pb-fill" style="width:'+pct+'%;background:'+c.hex+';"></div></div><div class="pb-pct">'+pct+'%</div>';
+    pb.appendChild(row);
+  });
+  // Summary text
+  const allTxt=S.msgs.map(m=>m.txt.toLowerCase()).join(' ');
+  const topics=[];
+  [[/ride|route|road|fuel/,'ride coordination'],[/ipnotec|hub|ssid|signal/,'IPNOTEC Hub discussion'],[/display|dd|mode/,'DD Display usage'],[/node|connect|spectrum/,'network setup'],[/replaces|whatsapp|noise/,'communication strategy']].forEach(([re,l])=>{if(re.test(allTxt))topics.push(l);});
+  if(!topics.length)topics.push('general coordination');
+  const names=[...new Set(S.msgs.slice(0,6).map(m=>m.name))].join(', ');
+  const dom=sorted[0]?.name||'Admin';const domPct=Math.round((sorted[0]?.msgs||0)/total*100);
+  const summaryTxt=names+' collaborated for '+fmtSec(S.sessionTimerSec)+'. Topics: '+topics.slice(0,3).join(', ')+'. '+dom+' led with '+domPct+'% of messages. '+S.sessionDataMB.toFixed(1)+' MB data used across '+S.nodes.length+' devices.';
+  document.getElementById('sum-text').textContent=summaryTxt;
+  // Metal strip
+  const ms=document.getElementById('metal-strip');ms.innerHTML='';
+  const top3=sorted.slice(0,3).filter(n=>n.msgs>0);
+  top3.forEach(n=>{const c=COLORS[n.colorIdx];ms.innerHTML+='<div class="metal-seg" style="flex:'+Math.max(n.msgs,1)+';background:'+c.hex+';"></div>';});
+  S.lastSummary={summaryTxt,sorted,total,top3};
+  buildInbox();
+}
+
+function buildInbox(){
+  const latest=document.getElementById('signal-latest');latest.innerHTML='';
+  const logWrap=document.getElementById('signal-log');logWrap.innerHTML='';
+  const sum=S.lastSummary;
+  const subj='IPNOTEC_HOTSPOT : '+nowISO()+' : '+nowTime()+' : BENGALURU';
+  // Color strip
+  let stripHTML='<div class="email-color-strip">';
+  if(sum.top3.length){sum.top3.forEach(n=>{const c=COLORS[n.colorIdx];stripHTML+='<div class="email-strip-seg" style="flex:'+Math.max(n.msgs,1)+';background:'+c.hex+';"></div>';});}
+  stripHTML+='</div>';
+  // Node dots
+  let nodesHTML='<div class="email-nodes">';
+  S.nodes.forEach(n=>{const c=COLORS[n.colorIdx];nodesHTML+='<div class="email-nd" style="background:'+c.hex+';"></div>';});
+  nodesHTML+='</div>';
+  // Stats rows
+  let statsHTML='';
+  [['DURATION',fmtSec(S.sessionTimerSec)],['CONNECTED',S.nodes.length],['MESSAGES',S.msgs.length],['DATA USED',S.sessionDataMB.toFixed(2)+' MB'],['SSID',S.ssid]].forEach(([k,v])=>{statsHTML+='<div class="email-stat"><div class="esk">'+k+'</div><div class="esv">'+v+'</div></div>';});
+  // Assemble
+  latest.innerHTML=`<div class="inbox-email">${stripHTML}<div class="email-hdr"><div class="email-from">From: 101@ipnotec.com</div><div class="email-to">To: ${esc(S.email)}</div><div class="email-subject">${esc(subj)}</div></div><div class="email-body">${statsHTML}<div class="email-summary">${esc(sum.summaryTxt)}</div>${nodesHTML}</div><div class="email-foot">IPNOTEC CORP · CIN: U63122KA2026OPC214615 · CACHE CLEARED</div></div>`;
+  // Older fake log
+  const fakeSSIDs=['BBL_RIDE','COORG_23','DEV_SYNC','HACKNIGHT','SATURDAY','HSR_HUB','BNGLR_01','STANDUP','WEEKEND'];
+  const fakeDotCols=COLORS.slice(0,9).map(c=>c.hex);
+  for(let i=0;i<9;i++){
+    const d=new Date();d.setDate(d.getDate()-(i+1));
+    const M=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+    const ds=String(d.getDate()).padStart(2,'0')+' '+M[d.getMonth()];
+    const el=document.createElement('div');el.className='log-entry';
+    el.innerHTML='<div class="log-dot" style="background:'+fakeDotCols[i]+';"></div><div class="log-ts">'+ds+'</div><div class="log-sender">101@ipnotec.com</div><div class="log-subj">IPNOTEC_'+fakeSSIDs[i]+' : BENGALURU</div><div class="log-arrow">›</div>';
+    logWrap.appendChild(el);
+  }
+}
+
+/* ── RESTART ── */
+function goToRestart(){
+  SND.click();
+  S.sessionTimerSec=0;S.sessionDataMB=0;S.nodes=[];S.msgs=[];S.msgId=0;
+  document.getElementById('dm-fill').style.width='0';document.getElementById('dm-val').textContent='0.00 MB';
+  document.getElementById('adm-dm-fill').style.width='0';document.getElementById('adm-dm-val').textContent='0 MB';
+  document.getElementById('ls-timer').textContent='00:00';
+  document.getElementById('ls-users').textContent='0';
+  document.getElementById('ls-msgs').textContent='0';
+  document.getElementById('ms-time').textContent='00:00';
+  renderAll();renderChat();
+  goTo('sc-5');
+  document.getElementById('btn-start-broadcast').style.display='';
+  document.getElementById('btn-admin-gate').style.display='none';
+  showToast('Tap Start Broadcasting to begin new session');
+}
+function resetToLive(){
+  SND.click(); S.roomStart=new Date();
+  document.getElementById('btn-start-broadcast').style.display='none';
+  document.getElementById('btn-admin-gate').style.display='';
+  initNodes();startSessionTimer();startDrain();startAuto();
+  showToast('Session started · Broadcasting '+S.ssid);
+  setTimeout(()=>goTo('sc-6'),1200);
+}
+
+/* ── TOAST ── */
+let TT=null;
+function showToast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.style.opacity='1';t.style.transform='translateX(-50%) translateY(0)';
+  if(TT)clearTimeout(TT);TT=setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(-50%) translateY(12px)';},2800);
+}
+
+/* ── INIT ── */
+window.addEventListener('DOMContentLoaded',()=>{updateDT();setInterval(updateDT,30000);});
+</script>
+</body>
+</html>
